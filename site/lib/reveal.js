@@ -7,10 +7,10 @@ const SLOW_MS = 200; // Faster loads than this say nothing, so that they do not 
 // Each accessible name starts with the visible text, so that voice control can find the button.
 const KINDS = {
   spoiler: { text: "Spoiler", name: (id) => `Spoiler: reveal entry ${id}`, file: "s" },
-  // field: the part's own word on whether the file has a line for it. A spoiler always does.
+  // field: the part's own word on whether the file has a line for it. The other two always do.
   stuck: { text: "Stuck?", name: (id) => `Stuck? How to trigger entry ${id}`, file: "k", field: "stuck" },
-  // Should mean nothing to anyone who hasn't been there.
-  clue: { text: "Done it?", name: (id) => `Done it? A clue for entry ${id}`, file: "c", field: "clue" },
+  // Who it's for or what you do, never how it goes.
+  clue: { text: "Done it?", name: (id) => `Done it? A small spoiler for entry ${id}`, file: "c" },
 };
 
 const make = (tag, properties) => Object.assign(document.createElement(tag), properties);

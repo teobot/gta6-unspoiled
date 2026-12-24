@@ -37,6 +37,8 @@ const ENTRY_FIELDS = {
   parts: [(v) => Array.isArray(v) && v.length > 0, "needs at least one part"],
 };
 
+const CLUE_LENGTH = 60;
+
 const PART_FIELDS = {
   place: [isText, "place is empty"],
   chapter: [(v) => Number.isInteger(v) && v >= 1, "chapter must be a whole number from 1"],
@@ -52,7 +54,7 @@ const PART_FIELDS = {
   spots: [(v) => Array.isArray(v) && v.every(isSpot), "spots must be a list of { x, y, around } in whole map units"],
   what: [isText, "what is empty"],
   steps: [isTextOrNull, "steps must be text or null"],
-  clue: [isTextOrNull, "clue must be text or null"],
+  clue: [(v) => isText(v) && v.length <= CLUE_LENGTH, `clue must be one line of at most ${CLUE_LENGTH} characters`],
   sources: [isTextList, "sources must be a list of web addresses"],
   disagreement: [isTextOrNull, "disagreement must be text or null"],
 };
@@ -144,7 +146,6 @@ const visiblePart = (p) => ({
   edition: p.edition,
   unconfirmed: p.unconfirmed,
   stuck: p.steps !== null,
-  clue: p.clue !== null,
   spots: p.spots,
 });
 
@@ -180,10 +181,9 @@ export function packDraft(draft, root) {
   for (const { id, title, kind, names, pickedBy, parts } of entries) {
     const path = paths(root, id);
     writeHidden(path.spoiler, { title, parts: parts.map((p) => p.what) });
-    for (const [file, field] of [[path.stuck, "steps"], [path.clue, "clue"]]) {
-      if (parts.some((p) => p[field] !== null)) writeHidden(file, { parts: parts.map((p) => p[field]) });
-      else rmSync(file, { force: true });
-    }
+    writeHidden(path.clue, { parts: parts.map((p) => p.clue) });
+    if (parts.some((p) => p.steps !== null)) writeHidden(path.stuck, { parts: parts.map((p) => p.steps) });
+    else rmSync(path.stuck, { force: true });
     writeHidden(path.research, {
       kind,
       names,
@@ -202,7 +202,8 @@ export function unpackDraft(root) {
     const spoiler = readHidden(path.spoiler);
     const research = readHidden(path.research);
     const steps = parts.some((p) => p.stuck) ? readHidden(path.stuck).parts : [];
-    const clues = parts.some((p) => p.clue) ? readHidden(path.clue).parts : [];
+    // Lists packed before there were clues have no file for them.
+    const clues = existsSync(path.clue) ? readHidden(path.clue).parts : [];
     return {
       id,
       area,
@@ -211,7 +212,7 @@ export function unpackDraft(root) {
       title: spoiler.title,
       names: research.names,
       pickedBy: research.pickedBy,
-      parts: parts.map(({ stuck, clue, ...visible }, i) => ({
+      parts: parts.map(({ stuck, clue: _, ...visible }, i) => ({
         // Lists packed before these fields were added lack them.
         mayOpenEarlier: false,
         hours: null,
@@ -219,7 +220,7 @@ export function unpackDraft(root) {
         ...visible,
         what: spoiler.parts[i],
         steps: stuck ? steps[i] : null,
-        clue: clue ? clues[i] : null,
+        clue: clues[i] ?? null,
         ...research.parts[i],
       })),
     };

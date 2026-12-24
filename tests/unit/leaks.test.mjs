@@ -40,9 +40,26 @@ describe("finding leaks", () => {
     const draft = changed((d) => { d[2].parts[0].steps = "Find the Velvet Anchor"; });
     assert.deepEqual(findLeaks(draft, []), ["entry 3, part 1: steps gives away entry 3"]);
   });
-  test("a clue must not contain a title or name", () => {
-    const draft = changed((d) => { d[2].parts[0].clue = "Somebody dropped an anchor."; });
-    assert.deepEqual(findLeaks(draft, []), ["entry 3, part 1: clue gives away entry 3"]);
+  test("a clue may name its own entry, but not another", () => {
+    const clue = (text) => findLeaks(changed((d) => { d[2].parts[0].clue = text; }), []);
+    assert.deepEqual(clue("Cars for Anchor"), []);
+    assert.deepEqual(clue("Cars for Anchor and Zebra"), ["entry 3, part 1: clue gives away entry 1"]);
+  });
+  test("an ordinary word another entry is about may stand in a clue, but not in the open", () => {
+    const withWord = (field) => findLeaks(changed((d) => {
+      d[0].names = ["zebra"];
+      d[2].parts[0][field] = "The parcel with a zebra on it";
+    }), []);
+    assert.deepEqual(withWord("clue"), []);
+    assert.deepEqual(withWord("place"), ["entry 3, part 1: place gives away entry 1"]);
+  });
+  test("a clue may use a name that another entry shares", () => {
+    const clue = (text) => findLeaks(changed((d) => {
+      d[2].names = ["Old Zebra"];
+      d[2].parts[0].clue = text;
+    }), []);
+    assert.deepEqual(clue("Cars for Old Zebra"), []);
+    assert.deepEqual(clue("Cars for Old Zebra and Zebra"), ["entry 3, part 1: clue gives away entry 1"]);
   });
   test("every visible field is checked, one report per field and entry", () => {
     const draft = changed((d) => {

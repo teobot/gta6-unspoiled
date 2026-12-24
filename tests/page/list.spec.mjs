@@ -22,7 +22,7 @@ test("starts at chapter 1 and hides later entries", async ({ page }) => {
   await expect(chapter(page)).toHaveText("1");
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Coast", "North"]);
   await expect(entry(page, 1)).toContainText("Gone after Chapter 1");
-  await expect(entry(page, 3)).toHaveText("#3Open waterNeeds a boatSkipMapStuck?Spoiler");
+  await expect(entry(page, 3)).toHaveText("#3Open waterNeeds a boatSkipMapStuck?Done it?Spoiler");
   const source = await page.content();
   for (const text of ['data-entry="2"', "Corner diner", "Bus depot", "Hill road lay-by"]) {
     expect(source).not.toContain(text);
@@ -45,7 +45,7 @@ test("chapter switch reveals entries and stops at the last chapter", async ({ pa
   // Entry 1 can no longer be done, but may already have been.
   await expect(entry(page, 1)).toBeVisible();
   await expect(entry(page, 2)).toHaveText(
-    "#2Corner dinerFrom Chapter 2Bus depotFrom Chapter 2More parts open laterSkipMapSpoiler",
+    "#2Corner dinerFrom Chapter 2Bus depotFrom Chapter 2More parts open laterSkipMapDone it?Spoiler",
   );
   await expect(box(page, "Entry 2, part 1: Corner diner, done")).toBeVisible();
   await expect(box(page, "Entry 2, part 2: Bus depot, done")).toBeVisible();
@@ -134,7 +134,7 @@ test("greys out what may be gone, and it still works", async ({ page }) => {
 
   await box(page, WATER).check();
   await expect(count(page)).toHaveText("1 of 3 done");
-  await entry(page, 3).getByRole("button", { name: "Spoiler" }).click();
+  await entry(page, 3).getByRole("button", { name: "Spoiler: reveal entry 3" }).click();
   await expect(entry(page, 3)).toContainText("Something soft drifts past.");
 });
 
@@ -404,7 +404,7 @@ test("keyboard focus stays with the chapter switch", async ({ page }) => {
 const HINT = "The list is grouped by area, so the numbers aren't in order. " +
   "Later entries stay hidden until you get there, and grey ones may be gone by now. " +
   "Check Stuck? before you set off: it says what to bring or do first, never what you'll find. " +
-  "Done it? gives a clue that should only make sense once you've played it. " +
+  "Done it? is a small spoiler: who it's for or what you do, never how it goes. " +
   "If no hours are given, no guide mentions any. " +
   "Unconfirmed means the guides disagree or don't say for sure.";
 

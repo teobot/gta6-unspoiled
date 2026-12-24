@@ -51,7 +51,7 @@ It counts 6 real seconds to a game minute. Guides agree on that, but only one sa
 
 ## Have I done this one?
 
-**Done it?** gives a clue that should mean nothing until you've played that entry, and be obvious once you have. It never shows the spoiler. An entry has no such button when no clue managed both.
+**Done it?** gives a small spoiler: who it's for or what you do, but never how it goes. Every entry has one, so you can tell whether you've played it without pressing **Spoiler**.
 
 ## Staying unspoiled
 
@@ -67,7 +67,7 @@ These steps are for whoever edits the list. The draft is full of spoilers.
    node tools/draft.mjs unpack ../unspoiled-draft.json
    ```
 
-2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases. `size` says how much there is to do: `watch`, `moment`, `job` or `mission`. `spots` puts a part on the map: `x` and `y` on the grid in `site/lib/map.js`, and `around` for a circle's radius, or 0 for a dot. Leave it empty if there is no fixed place. `hours` says when it is there: `{ "from": 1260, "to": 240, "toFinish": false }` in minutes after midnight, where one end may be `null`, or `{ "period": "night", "toFinish": false }` with a period from `site/lib/hours.js`. `toFinish` means you can start at any time and the hours are for finishing. `clue` is the text behind **Done it?**, or `null`.
+2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases. `size` says how much there is to do: `watch`, `moment`, `job` or `mission`. `spots` puts a part on the map: `x` and `y` on the grid in `site/lib/map.js`, and `around` for a circle's radius, or 0 for a dot. Leave it empty if there is no fixed place. `hours` says when it is there: `{ "from": 1260, "to": 240, "toFinish": false }` in minutes after midnight, where one end may be `null`, or `{ "period": "night", "toFinish": false }` with a period from `site/lib/hours.js`. `toFinish` means you can start at any time and the hours are for finishing. `clue` is the text behind **Done it?**: one line of at most 60 characters, which may use the names in its own entry.
 
 3. Pack it, then run the three checks. The page tests need Google Chrome.
 

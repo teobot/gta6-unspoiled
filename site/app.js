@@ -203,7 +203,7 @@ function drawListed(entry) {
   const open = openParts(entry, chapter);
   const item = make("li", {}, ...open.map((openPart, index) => drawPart(entry, openPart, index === 0)));
   if (open.length < entry.parts.length) item.append(make("p", { className: "later" }, "More parts open later"));
-  const kinds = [...["stuck", "clue"].filter((kind) => open.some(({ part }) => part[kind])), "spoiler"];
+  const kinds = [...(open.some(({ part }) => part.stuck) ? ["stuck"] : []), "clue", "spoiler"];
   if (showSizes) item.append(make("p", { className: "size" }, SIZES[entry.size]));
   item.append(make("div", { className: "tags" },
     skipButton(entry, false),

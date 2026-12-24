@@ -367,8 +367,8 @@ test("the map fits a phone", async ({ page }) => {
     await openPage(page);
     expect(await scrollWidth(page)).toBe(width);
     await expect(mapButton(page, 3)).toBeVisible();
-    // Skip, Map, Stuck? and Spoiler share one row.
-    const tops = await page.locator('li[data-entry="3"] .tags button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
+    // Without Stuck?, the buttons share one row. reveal.spec.mjs covers all five.
+    const tops = await page.locator('li[data-entry="1"] .tags button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
     expect(tops.length).toBe(4);
     expect(new Set(tops).size).toBe(1);
 

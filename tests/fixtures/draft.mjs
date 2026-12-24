@@ -16,7 +16,7 @@ const part = (place, what, extra = {}) => ({
   spots: [],
   what,
   steps: null,
-  clue: null,
+  clue: `The errand near ${place}`,
   sources: [...sources],
   disagreement: null,
   ...extra,
@@ -31,7 +31,7 @@ export const fixtureDraft = [
     title: "Zebra Parade",
     names: ["Zebra"],
     pickedBy: [],
-    parts: [part("Old water tower", "A short march past the tower.", { until: 1, spots: [{ x: 200, y: 150, around: 0 }] })],
+    parts: [part("Old water tower", "A short march past the tower.", { clue: "Marching with Zebra", until: 1, spots: [{ x: 200, y: 150, around: 0 }] })],
   },
   {
     id: 2,
@@ -55,6 +55,6 @@ export const fixtureDraft = [
     title: "Velvet Anchor",
     names: ["Anchor"],
     pickedBy: [...sources],
-    parts: [part("Open water", "Something soft drifts past.", { needs: ["a boat"], steps: "Leave it, swim, wait.", spots: [{ x: 700, y: 800, around: 60 }] })],
+    parts: [part("Open water", "Something soft drifts past.", { clue: "The thing floating by", needs: ["a boat"], steps: "Leave it, swim, wait.", spots: [{ x: 700, y: 800, around: 60 }] })],
   },
 ];

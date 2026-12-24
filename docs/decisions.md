@@ -56,10 +56,10 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 
 | Decision | If it's wrong |
 |---|---|
-| Staying unspoiled comes first: a clue that helped a stranger guess was dropped, even if it was easy to recognise | Some entries have no **Done it?** button |
-| Each clue passed two tests by helpers who hadn't written it: strangers guessed no better with it on average, and readers told what happens picked it out of ten in at least two tries out of three | Someone who played it may still not recognise it |
-| Kelly County comes first: 15 of its 23 parts have a clue. The other areas wait until a player has said whether these work | Most entries have no **Done it?** button yet |
-| A clue goes with a part, not a whole entry, because ticks do too | More clues to write |
+| **Done it?** is a small spoiler: who it's for or what you do, names included. A player found the first clues, which gave nothing away, too vague to use | Pressing it tells you more than some people want. The hint above the list says so |
+| It never says how things go: no twist, ending, death, betrayal, choice or reward. For a sight, it names what you first see | Someone is spoiled by one press |
+| Every part has one, of 60 characters at most, and packing refuses a part without | A thin entry gets a plain line |
+| Each was checked by a helper who hadn't written it, and matched to its entry out of all 120 parts by another who saw only the line | Someone who played it may still not recognise it |
 
 ## The list
 

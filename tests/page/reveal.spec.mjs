@@ -63,20 +63,16 @@ test("stuck shows steps and never the title", async ({ page }) => {
 
 test("stuck appears only where an open part has steps", async ({ page }) => {
   await openPage(page);
-  await expect(entry(page, 3).locator(".tags button")).toHaveText(["Skip", "Map", "Stuck?", "Spoiler"]);
-  await expect(entry(page, 1).locator(".tags button")).toHaveText(["Skip", "Map", "Spoiler"]);
+  await expect(entry(page, 3).locator(".tags button")).toHaveText(["Skip", "Map", "Stuck?", "Done it?", "Spoiler"]);
+  await expect(entry(page, 1).locator(".tags button")).toHaveText(["Skip", "Map", "Done it?", "Spoiler"]);
 });
 
-const CLUE = "Nobody waved back.";
-const clueDraft = structuredClone(fixtureDraft);
-clueDraft[2].parts[0].clue = CLUE;
-Object.assign(clueDraft[1].parts[1], { clue: "It was heavier than it looked." });
-Object.assign(clueDraft[1].parts[2], { clue: "Two of them were left over." });
-const clue = (page, id) => button(page, `Done it? A clue for entry ${id}`);
+const CLUE = "The thing floating by";
+const clue = (page, id) => button(page, `Done it? A small spoiler for entry ${id}`);
 
 test("Done it? shows only the clue, and never loads the spoiler", async ({ page }) => {
   const requests = hiddenRequests(page);
-  await openPage(page, { draft: clueDraft });
+  await openPage(page);
   expect(await page.content()).not.toContain(CLUE);
   await clue(page, 3).click();
   await expect(lines(page, 3)).toHaveText([CLUE]);
@@ -85,26 +81,21 @@ test("Done it? shows only the clue, and never loads the spoiler", async ({ page 
   expect(await page.content()).not.toContain(WHAT);
 });
 
-test("Done it? stands before Spoiler, and only where an open part has a clue", async ({ page }) => {
-  await openPage(page, { draft: clueDraft });
-  await expect(entry(page, 3).locator(".tags button")).toHaveText(["Skip", "Map", "Stuck?", "Done it?", "Spoiler"]);
-  await expect(entry(page, 1).locator(".tags button")).toHaveText(["Skip", "Map", "Spoiler"]);
-});
-
 test("clues keep their part numbers, and later parts stay hidden", async ({ page }) => {
-  await openPage(page, { draft: clueDraft });
+  await openPage(page);
   await next(page).click();
   await clue(page, 2).click();
-  await expect(lines(page, 2)).toHaveText(["Part 2: It was heavier than it looked.", "More parts open later"]);
+  const first = ["Part 1: The errand near Corner diner", "Part 2: The errand near Bus depot"];
+  await expect(lines(page, 2)).toHaveText([...first, "More parts open later"]);
   await next(page).click();
   await clue(page, 2).click();
-  await expect(lines(page, 2)).toHaveText(["Part 2: It was heavier than it looked.", "Part 3: Two of them were left over."]);
+  await expect(lines(page, 2)).toHaveText([...first, "Part 3: The errand near Hill road lay-by"]);
 });
 
 for (const width of [360, 320]) {
   test(`five buttons take two tidy rows on a phone ${width} px wide`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
-    await openPage(page, { draft: clueDraft });
+    await openPage(page);
     const boxes = await entry(page, 3).locator(".tags button").evaluateAll((all) =>
       all.map((b) => ({ x: Math.round(b.getBoundingClientRect().x), y: Math.round(b.getBoundingClientRect().y), height: b.getBoundingClientRect().height })));
     expect(new Set(boxes.map(({ y }) => y)).size).toBe(2);

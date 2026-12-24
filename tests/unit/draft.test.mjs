@@ -110,12 +110,14 @@ describe("rules", () => {
     assertValid(hours({ from: 1260, to: 240, toFinish: false }));
     assertValid(hours({ period: "night", toFinish: true }));
   });
-  test("a clue is required, and text or null", () => {
+  test("every part needs a clue, one short line", () => {
     const clue = (value) => (d) => { d[0].parts[0].clue = value; };
     assertProblem((d) => { delete d[0].parts[0].clue; }, 1);
+    assertProblem(clue(null), 1);
     assertProblem(clue(""), 1);
     assertProblem(clue(["Zebra"]), 1);
-    assertValid(clue("The hats matched."));
+    assertProblem(clue("a".repeat(61)), 1);
+    assertValid(clue("a".repeat(60)));
   });
   test("who is one of the listed values", () => {
     assertProblem((d) => { d[0].parts[0].who = "Zebra"; }, 1);
@@ -212,35 +214,29 @@ describe("packing", () => {
     assert.deepEqual(read("site/data/h/3-s.txt"), { title: "Velvet Anchor", parts: ["Something soft drifts past."] });
     assert.deepEqual(read("site/data/h/3-k.txt"), { parts: ["Leave it, swim, wait."] });
     assert.deepEqual(Object.keys(read("research/3.txt")), ["kind", "names", "pickedBy", "parts"]);
-    assert.deepEqual(readdirSync(data("h")).sort(), ["1-s.txt", "2-s.txt", "3-k.txt", "3-s.txt"]);
+    assert.deepEqual(readdirSync(data("h")).sort(), ["1-c.txt", "1-s.txt", "2-c.txt", "2-s.txt", "3-c.txt", "3-k.txt", "3-s.txt"]);
   });
-  test("a clue gets a file of its own, and the list says only that there is one", () => {
+  test("clues get a file of their own, and hours stay in the list", () => {
     const draft = changed((d) => {
-      d[1].parts[1].clue = "It was heavier than it looked.";
+      d[1].parts[1].clue = "The heavier parcel";
       d[1].parts[1].hours = { from: 1260, to: 240, toFinish: false };
     });
     packDraft(draft, tmp);
     const raw = readFileSync(data("entries.json"), "utf8");
     assert.ok(!raw.includes("heavier"));
     const parts = JSON.parse(raw)[1].parts;
-    assert.deepEqual(parts.map((p) => p.clue), [false, true, false]);
+    assert.ok(parts.every((p) => !Object.hasOwn(p, "clue")));
     assert.deepEqual(parts.map((p) => p.hours), [null, { from: 1260, to: 240, toFinish: false }, null]);
-    assert.deepEqual(unscramble(readFileSync(data("h/2-c.txt"), "utf8")), { parts: [null, "It was heavier than it looked.", null] });
+    assert.deepEqual(unscramble(readFileSync(data("h/2-c.txt"), "utf8")), { parts: draft[1].parts.map((p) => p.clue) });
     assert.deepEqual(unpackDraft(tmp), draft);
   });
-  test("re-packing without clues removes the old clue file", () => {
-    packDraft(changed((d) => { d[2].parts[0].clue = "Nobody waved."; }), tmp);
-    assert.ok(existsSync(data("h/3-c.txt")));
-    packDraft(fixtureDraft, tmp);
-    assert.ok(!existsSync(data("h/3-c.txt")));
-    assert.equal(unpackDraft(tmp)[2].parts[0].clue, null);
-  });
-  test("a list packed before hours and clues existed still unpacks", () => {
+  test("a list packed before hours and clues existed still unpacks, without them", () => {
     packDraft(fixtureDraft, tmp);
     const list = JSON.parse(readFileSync(data("entries.json"), "utf8"));
-    for (const { parts } of list) for (const part of parts) { delete part.hours; delete part.clue; }
+    for (const { parts } of list) for (const part of parts) delete part.hours;
     writeFileSync(data("entries.json"), JSON.stringify(list));
-    assert.deepEqual(unpackDraft(tmp), fixtureDraft);
+    for (const { id } of list) rmSync(data(`h/${id}-c.txt`));
+    assert.deepEqual(unpackDraft(tmp), changed((d) => { for (const { parts } of d) for (const part of parts) part.clue = null; }));
   });
   test("re-packing without steps removes the old stuck file", () => {
     packDraft(fixtureDraft, tmp);
