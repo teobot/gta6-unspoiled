@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SIZES } from "../site/lib/entries.js";
 import { scramble, unscramble } from "../site/lib/scramble.js";
 import { findLeaks } from "./leaks.mjs";
 import { isStarted } from "./started.mjs";
@@ -17,6 +18,7 @@ const isYesNo = (value) => typeof value === "boolean";
 const ENTRY_FIELDS = {
   id: [(v) => Number.isInteger(v) && v >= 1, "id must be a whole number from 1"],
   area: [isText, "area is empty"],
+  size: [(v) => isText(v) && Object.hasOwn(SIZES, v), `size must be one of ${Object.keys(SIZES).join(", ")}`],
   kind: [(v) => v === "mission" || v === "encounter", "kind must be mission or encounter"],
   title: [isText, "title is empty"],
   names: [isTextList, "names must be a list of words"],
@@ -170,12 +172,12 @@ export function packDraft(draft, root) {
     });
   }
 
-  const visible = entries.map(({ id, area, parts }) => ({ id, area, parts: parts.map(visiblePart) }));
+  const visible = entries.map(({ id, area, size, parts }) => ({ id, area, size, parts: parts.map(visiblePart) }));
   writeFileSync(entriesPath(root), JSON.stringify(visible, null, 2) + "\n");
 }
 
 export function unpackDraft(root) {
-  return readEntries(root).map(({ id, area, parts }) => {
+  return readEntries(root).map(({ id, area, size, parts }) => {
     const path = paths(root, id);
     const spoiler = readHidden(path.spoiler);
     const research = readHidden(path.research);
@@ -183,6 +185,7 @@ export function unpackDraft(root) {
     return {
       id,
       area,
+      size,
       kind: research.kind,
       title: spoiler.title,
       names: research.names,

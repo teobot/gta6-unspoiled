@@ -1,5 +1,5 @@
 // Wires the page together: loads the list, draws it, and keeps the ticks and chapter.
-import { countDone, isPast, lastChapter, openParts, visibleGroups, whenText } from "./lib/entries.js";
+import { countDone, isPast, lastChapter, openParts, SIZES, visibleGroups, whenText } from "./lib/entries.js";
 import { decodeProgress, encodeProgress, isProgressLink, loadProgress, mergeProgress, saveProgress } from "./lib/progress.js";
 import { createTag } from "./lib/reveal.js";
 
@@ -9,6 +9,8 @@ const COPIED_MS = 2000;
 
 let entries = [];
 let chapter = 1; // The one this tab shows. Another tab may have saved a different one.
+let showSizes = false; // So are these two.
+let hiddenSizes = new Set();
 let progress; // What is saved, plus any edits that could not be.
 let unsaved = []; // Those edits, oldest first.
 let isLoading = false;
@@ -87,7 +89,7 @@ function useLink() {
 }
 
 function progressLink() {
-  return `${location.origin}${location.pathname}${encodeProgress({ chapter, ticks: progress.ticks })}`;
+  return `${location.origin}${location.pathname}${encodeProgress({ ...progress, chapter })}`;
 }
 
 function showCopied(isCopied) {
@@ -139,13 +141,37 @@ function drawPart(entry, { part, number }, isFirst) {
   );
 }
 
+function skipButton(entry, isSkipped) {
+  const button = make("button", { type: "button", className: "skip", value: entry.id }, isSkipped ? "Undo" : "Skip");
+  button.setAttribute("aria-label", isSkipped ? `Undo skipping entry ${entry.id}` : `Skip entry ${entry.id}`);
+  return button;
+}
+
+function drawSkipped(entry) {
+  const [{ part }] = openParts(entry, chapter);
+  return make("li", { className: "skipped" },
+    make("span", { className: "number" }, `#${entry.id}`),
+    make("span", { className: "place" }, `Skipped: ${part.place}`),
+    skipButton(entry, true),
+  );
+}
+
 function drawEntry(entry) {
+  const item = progress.skipped.has(entry.id) ? drawSkipped(entry) : drawListed(entry);
+  item.dataset.entry = entry.id;
+  return item;
+}
+
+function drawListed(entry) {
   const open = openParts(entry, chapter);
   const item = make("li", {}, ...open.map((openPart, index) => drawPart(entry, openPart, index === 0)));
-  item.dataset.entry = entry.id;
   if (open.length < entry.parts.length) item.append(make("p", { className: "later" }, "More parts open later"));
   const kinds = open.some(({ part }) => part.stuck) ? ["stuck", "spoiler"] : ["spoiler"];
-  item.append(make("div", { className: "tags" }, ...kinds.map((kind) => createTag({ entry, kind, chapter }))));
+  if (showSizes) item.append(make("p", { className: "size" }, SIZES[entry.size]));
+  item.append(make("div", { className: "tags" },
+    skipButton(entry, false),
+    ...kinds.map((kind) => createTag({ entry, kind, chapter })),
+  ));
   return item;
 }
 
@@ -156,10 +182,17 @@ function drawArea(group) {
   );
 }
 
+// The sizes left out of the list. None are while the tags are off, since nothing would say why.
+const leftOut = () => (showSizes ? hiddenSizes : new Set());
+
 // Updates in place, so that open tags stay open.
 function showTicks() {
+  for (const item of $("list").querySelectorAll("li")) {
+    const entry = entries.find(({ id }) => id === Number(item.dataset.entry));
+    if (item.classList.contains("skipped") !== progress.skipped.has(entry.id)) item.replaceWith(drawEntry(entry));
+  }
   for (const box of $("list").querySelectorAll("input[type=checkbox]")) box.checked = progress.ticks.has(box.value);
-  const { done, total } = countDone(entries, chapter, progress.ticks);
+  const { done, total } = countDone(entries, chapter, progress.ticks, { skipped: progress.skipped, hiddenSizes: leftOut() });
   say("count", `${done} of ${total} done`);
   if (!$("link-box").hidden) $("link").value = progressLink();
 }
@@ -170,8 +203,25 @@ function showChapter() {
     $("back").disabled = chapter === 1;
     $("next").hidden = chapter >= lastChapter(entries);
   });
-  $("list").replaceChildren(...visibleGroups(entries, chapter).map(drawArea));
+  showList();
+}
+
+function showList() {
+  const groups = visibleGroups(entries, chapter, leftOut());
+  $("list").replaceChildren(...groups.map(drawArea));
+  if (groups.length === 0) $("list").append(make("p", {}, "Every type is hidden. Tick one above to see entries."));
   showTicks();
+}
+
+function showSizeControls() {
+  $("show-sizes").checked = showSizes;
+  $("size-filter").hidden = !showSizes;
+  for (const box of $("size-filter").querySelectorAll("input")) box.checked = !hiddenSizes.has(box.value);
+}
+
+function drawSizeFilter() {
+  $("size-filter").append(...Object.entries(SIZES).map(([size, text]) =>
+    make("label", {}, make("input", { type: "checkbox", value: size }), ` ${text}`)));
 }
 
 // Loading
@@ -199,8 +249,11 @@ function start() {
   // Changes nothing, but shows at once whether saving works.
   save(() => {});
   chapter = Math.min(progress.chapter, lastChapter(entries));
+  ({ showSizes, hiddenSizes } = progress);
+  showSizeControls();
   keepingFocus(() => {
     $("progress").hidden = false;
+    $("sizes").hidden = false;
     $("backup").hidden = false;
     $("loading").hidden = true;
   });
@@ -224,7 +277,33 @@ $("list").addEventListener("change", ({ target: box }) => {
   showTicks();
 });
 
-// Another tab saved. Its ticks show here, but its chapter waits for a reload so nothing new appears unasked.
+$("list").addEventListener("click", ({ target }) => {
+  const button = target.closest(".skip");
+  if (!button) return;
+  const id = Number(button.value);
+  const isSkipping = !progress.skipped.has(id);
+  save(({ skipped }) => (isSkipping ? skipped.add(id) : skipped.delete(id)));
+  showTicks();
+  // The button pressed has gone. The one that undoes it takes its place.
+  $("list").querySelector(`li[data-entry="${id}"] .skip`).focus();
+});
+
+$("sizes").addEventListener("change", ({ target: box }) => {
+  const { value: size, checked } = box;
+  if (box.id === "show-sizes") {
+    showSizes = checked;
+    save((saved) => { saved.showSizes = checked; });
+  } else {
+    hiddenSizes = new Set(hiddenSizes);
+    if (checked) hiddenSizes.delete(size);
+    else hiddenSizes.add(size);
+    save((saved) => (checked ? saved.hiddenSizes.delete(size) : saved.hiddenSizes.add(size)));
+  }
+  showSizeControls();
+  showList();
+});
+
+// Another tab saved. Its ticks and skips show here, but its chapter and tags wait for a reload so nothing new appears unasked.
 window.addEventListener("storage", () => {
   if (!progress) return;
   progress = latestProgress();
@@ -249,5 +328,6 @@ window.addEventListener("hashchange", () => {
   $("message").scrollIntoView({ block: "nearest" });
 });
 
+drawSizeFilter();
 useLink();
 load();

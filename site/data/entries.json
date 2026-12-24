@@ -2,6 +2,7 @@
   {
     "id": 1,
     "area": "Leonard County",
+    "size": "mission",
     "parts": [
       {
         "place": "The marked house on Grace Avenue, Belville",
@@ -73,6 +74,7 @@
   {
     "id": 2,
     "area": "Vice City",
+    "size": "job",
     "parts": [
       {
         "place": "Mirimar Drive, Crosstown, opposite your Chapter 3 home",
@@ -92,9 +94,10 @@
   {
     "id": 3,
     "area": "Lummox County",
+    "size": "mission",
     "parts": [
       {
-        "place": "The marked place near Mount Kalaga, north-east of Grayson",
+        "place": "The marked place north-east of Grayson",
         "chapter": 2,
         "mayOpenEarlier": false,
         "until": null,
@@ -104,10 +107,10 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": true
       },
       {
-        "place": "The same place as part 1, near Mount Kalaga",
+        "place": "The same place as part 1",
         "chapter": 2,
         "mayOpenEarlier": false,
         "until": null,
@@ -124,6 +127,7 @@
   {
     "id": 4,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "Marked areas across Vice City and Vice-Dale County",
@@ -156,6 +160,7 @@
   {
     "id": 5,
     "area": "Vice-Dale County",
+    "size": "job",
     "parts": [
       {
         "place": "The top of the tall red mast north of Hamlet",
@@ -175,6 +180,7 @@
   {
     "id": 6,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "The marked building in Balsero",
@@ -246,6 +252,7 @@
   {
     "id": 7,
     "area": "Leonida Keys",
+    "size": "job",
     "parts": [
       {
         "place": "The yard behind Three Sheets Liquor, Sunbelt Highway, Key Lento",
@@ -265,6 +272,7 @@
   {
     "id": 8,
     "area": "Kelly County",
+    "size": "moment",
     "parts": [
       {
         "place": "The roped-off park beside Biff's Gun Supply, north-west Ambrosia",
@@ -284,6 +292,7 @@
   {
     "id": 9,
     "area": "Vice City",
+    "size": "job",
     "parts": [
       {
         "place": "The lobby of Heathcliff Heights, central Vice City",
@@ -303,6 +312,7 @@
   {
     "id": 10,
     "area": "Kelly County",
+    "size": "job",
     "parts": [
       {
         "place": "The roads just north of the Thrillbilly Mud Club, or west of the Starlet Motel, Port Gellhorn",
@@ -322,6 +332,7 @@
   {
     "id": 11,
     "area": "Kelly County",
+    "size": "mission",
     "parts": [
       {
         "place": "The wall outside reception at the Starlet Motel, Port Gellhorn",
@@ -367,6 +378,7 @@
   {
     "id": 12,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "The Friends of Freedom memorial, Catalan Boulevard, eastern Downtown",
@@ -399,6 +411,7 @@
   {
     "id": 13,
     "area": "Leonida Keys",
+    "size": "job",
     "parts": [
       {
         "place": "Key Lento Community Center",
@@ -418,6 +431,7 @@
   {
     "id": 14,
     "area": "Lummox County",
+    "size": "job",
     "parts": [
       {
         "place": "The car park on the main road through Grayson",
@@ -437,6 +451,7 @@
   {
     "id": 15,
     "area": "Leonard County",
+    "size": "job",
     "parts": [
       {
         "place": "The Lake Bonner housing estate, southern Waning Sands",
@@ -458,6 +473,7 @@
   {
     "id": 16,
     "area": "Kelly County",
+    "size": "mission",
     "parts": [
       {
         "place": "Thrillbilly Mud Club, Kelly County",
@@ -529,9 +545,10 @@
   {
     "id": 17,
     "area": "Vice-Dale County",
+    "size": "job",
     "parts": [
       {
-        "place": "Behind the white and green house on Grisette Avenue, west Hamlet",
+        "place": "Grisette Avenue, west Hamlet",
         "chapter": 2,
         "mayOpenEarlier": true,
         "until": null,
@@ -548,6 +565,7 @@
   {
     "id": 18,
     "area": "Leonida Keys",
+    "size": "job",
     "parts": [
       {
         "place": "The street by Jason's, Key Lento",
@@ -580,6 +598,7 @@
   {
     "id": 19,
     "area": "Lummox County",
+    "size": "job",
     "parts": [
       {
         "place": "The main road through Grayson, around the bait shop",
@@ -599,6 +618,7 @@
   {
     "id": 20,
     "area": "Leonida Keys",
+    "size": "mission",
     "parts": [
       {
         "place": "Island Dreams Boat Charters, Key Lento",
@@ -644,6 +664,7 @@
   {
     "id": 21,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "The marked place in Salton",
@@ -702,6 +723,7 @@
   {
     "id": 22,
     "area": "Leonard County",
+    "size": "mission",
     "parts": [
       {
         "place": "The walled property on the north side of Lake Leonida",
@@ -734,6 +756,7 @@
   {
     "id": 23,
     "area": "Leonida Keys",
+    "size": "job",
     "parts": [
       {
         "place": "Sunbelt Highway near Billie's gift shop, or Grouper Lane close by, in Key Lento",
@@ -753,6 +776,7 @@
   {
     "id": 24,
     "area": "Vice City",
+    "size": "watch",
     "parts": [
       {
         "place": "The lobby of the Haymarket building, Portside Lane, western Ocean Beach",
@@ -772,6 +796,7 @@
   {
     "id": 25,
     "area": "Vice City",
+    "size": "job",
     "parts": [
       {
         "place": "The Marbelle Hotel, NW 8th Street, southern Crosstown",
@@ -791,6 +816,7 @@
   {
     "id": 26,
     "area": "Leonida Keys",
+    "size": "mission",
     "parts": [
       {
         "place": "The beach at the Recreation Area, Key Lento",
@@ -825,6 +851,7 @@
   {
     "id": 27,
     "area": "Lummox County",
+    "size": "job",
     "parts": [
       {
         "place": "Jacob's Tavern, in the centre of Millport",
@@ -844,6 +871,7 @@
   {
     "id": 28,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
@@ -947,6 +975,7 @@
   {
     "id": 29,
     "area": "Vice City",
+    "size": "job",
     "parts": [
       {
         "place": "Behind the smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
@@ -966,6 +995,7 @@
   {
     "id": 30,
     "area": "Kelly County",
+    "size": "mission",
     "parts": [
       {
         "place": "The corner of US Route 9 and Cavalry Street, Port Gellhorn",
@@ -998,6 +1028,7 @@
   {
     "id": 31,
     "area": "Vice City",
+    "size": "job",
     "parts": [
       {
         "place": "The top deck of the car park beside the Aichi Condominiums, Northside Avenue, Washington Beach",
@@ -1017,6 +1048,7 @@
   {
     "id": 32,
     "area": "Leonida Keys",
+    "size": "job",
     "parts": [
       {
         "place": "The seafront at the north end of Key Lento",
@@ -1051,6 +1083,7 @@
   {
     "id": 33,
     "area": "Leonard County",
+    "size": "mission",
     "parts": [
       {
         "place": "Waning Sands",
@@ -1122,6 +1155,7 @@
   {
     "id": 34,
     "area": "Leonida Keys",
+    "size": "moment",
     "parts": [
       {
         "place": "The small beach island off the south-eastern tip of the Shoeless Keys, west of Key Lento",
@@ -1143,6 +1177,7 @@
   {
     "id": 35,
     "area": "Leonida Keys",
+    "size": "mission",
     "parts": [
       {
         "place": "The Badger R&D radio tower, Key Lento",
@@ -1162,6 +1197,7 @@
   {
     "id": 36,
     "area": "Vice-Dale County",
+    "size": "job",
     "parts": [
       {
         "place": "The roads around Hamlet",
@@ -1181,6 +1217,7 @@
   {
     "id": 37,
     "area": "Lummox County",
+    "size": "job",
     "parts": [
       {
         "place": "The dig site on the south-east shore of Lake Tallaloko, just north of Millport",
@@ -1200,6 +1237,7 @@
   {
     "id": 38,
     "area": "Leonida Keys",
+    "size": "job",
     "parts": [
       {
         "place": "The middle of Gambit Bay, west of Key Lento",
@@ -1221,6 +1259,7 @@
   {
     "id": 39,
     "area": "Kelly County",
+    "size": "mission",
     "parts": [
       {
         "place": "The corner house with the open garage, off Gellhorn Avenue by Draper Bay, Port Gellhorn",
@@ -1240,6 +1279,7 @@
   {
     "id": 40,
     "area": "Lummox County",
+    "size": "watch",
     "parts": [
       {
         "place": "Below the road just south of Lake Tallaloko, north of Millport",
@@ -1259,6 +1299,7 @@
   {
     "id": 41,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "The tent in the park at the south end of Ocean Beach",
@@ -1343,6 +1384,7 @@
   {
     "id": 42,
     "area": "Vice City",
+    "size": "moment",
     "parts": [
       {
         "place": "The road south-west of Panos Plaza, Downtown, coming from the south",
@@ -1362,6 +1404,7 @@
   {
     "id": 43,
     "area": "Kelly County",
+    "size": "job",
     "parts": [
       {
         "place": "Three marked places in Port Gellhorn: the Starlet Motel, Scattered Pines and Lost Vista",
@@ -1381,6 +1424,7 @@
   {
     "id": 44,
     "area": "Mariana County",
+    "size": "job",
     "parts": [
       {
         "place": "The abandoned warehouse between Tortoise Lake and the railway, northern Capri",
@@ -1400,6 +1444,7 @@
   {
     "id": 45,
     "area": "Lummox County",
+    "size": "moment",
     "parts": [
       {
         "place": "The ruined Lawton Co. paper mill, south-west of Moreau",
@@ -1419,6 +1464,7 @@
   {
     "id": 46,
     "area": "Leonida Keys",
+    "size": "moment",
     "parts": [
       {
         "place": "The seafront in Key Lento, near The Rusty Anchor",
@@ -1438,6 +1484,7 @@
   {
     "id": 47,
     "area": "Leonida Keys",
+    "size": "mission",
     "parts": [
       {
         "place": "The northern tip of Corsair Key, north-east of Key Lento",
@@ -1457,6 +1504,7 @@
   {
     "id": 48,
     "area": "Leonida Keys",
+    "size": "mission",
     "parts": [
       {
         "place": "The front of The Rusty Anchor, Key Lento",
@@ -1504,6 +1552,7 @@
   {
     "id": 49,
     "area": "Vice City",
+    "size": "moment",
     "parts": [
       {
         "place": "The front entrance of the Y Hotel, Ocean Beach",
@@ -1523,6 +1572,7 @@
   {
     "id": 50,
     "area": "Kelly County",
+    "size": "mission",
     "parts": [
       {
         "place": "The trailer park north of Sarena's Bargain Store, Port Gellhorn",
@@ -1542,6 +1592,7 @@
   {
     "id": 51,
     "area": "Mariana County",
+    "size": "job",
     "parts": [
       {
         "place": "Longneck Trail, on the east side of Cottonmouth Lake, just south of Hamlet",
@@ -1561,6 +1612,7 @@
   {
     "id": 52,
     "area": "Kelly County",
+    "size": "mission",
     "parts": [
       {
         "place": "The roads around the Starlet Motel, just east of Port Gellhorn, often north-west of the motel",
@@ -1606,6 +1658,7 @@
   {
     "id": 53,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "Barentine Drive, north-east Catalan Key, across from Courtland Park",
@@ -1664,6 +1717,7 @@
   {
     "id": 54,
     "area": "Vice City",
+    "size": "job",
     "parts": [
       {
         "place": "NE 17th Street, Decor District, under the raised motorway near MVP Parking",
@@ -1683,6 +1737,7 @@
   {
     "id": 55,
     "area": "Lummox County",
+    "size": "mission",
     "parts": [
       {
         "place": "Hyde Island, off the far north coast of Lummox County",
@@ -1704,9 +1759,10 @@
   {
     "id": 56,
     "area": "Lummox County",
+    "size": "moment",
     "parts": [
       {
-        "place": "Near Killtelligence Provisions, north-east of Grayson, or the road south of Grayson",
+        "place": "The roads outside Grayson, north and south of town",
         "chapter": 2,
         "mayOpenEarlier": true,
         "until": null,
@@ -1723,6 +1779,7 @@
   {
     "id": 57,
     "area": "Leonard County",
+    "size": "mission",
     "parts": [
       {
         "place": "The northern tip of Little Hardin Island, off the east coast of Leonard County",
@@ -1759,6 +1816,7 @@
   {
     "id": 58,
     "area": "Kelly County",
+    "size": "mission",
     "parts": [
       {
         "place": "Reception at the Starlet Motel, Port Gellhorn",
@@ -1791,6 +1849,7 @@
   {
     "id": 59,
     "area": "Kelly County",
+    "size": "job",
     "parts": [
       {
         "place": "US Route 70 between Port Gellhorn and Frogswater, by the Ambrosia Livestock Farm sign",
@@ -1810,6 +1869,7 @@
   {
     "id": 60,
     "area": "Kelly County",
+    "size": "job",
     "parts": [
       {
         "place": "The highway between the Starlet Motel in Port Gellhorn and Frogswater",
@@ -1829,9 +1889,10 @@
   {
     "id": 61,
     "area": "Vice City",
+    "size": "moment",
     "parts": [
       {
-        "place": "The Sunlite Motel, southern end of Shore Drive, Ocean Beach",
+        "place": "Towards the southern end of Shore Drive, Ocean Beach",
         "chapter": 3,
         "mayOpenEarlier": true,
         "until": null,
@@ -1848,6 +1909,7 @@
   {
     "id": 62,
     "area": "Mariana County",
+    "size": "job",
     "parts": [
       {
         "place": "The walled island south-west of Gullet Marsh, Pelican Valley",
@@ -1869,6 +1931,7 @@
   {
     "id": 63,
     "area": "Mariana County",
+    "size": "job",
     "parts": [
       {
         "place": "Beacon Circle, the central plaza in Capri, near the Bean Machine",
@@ -1888,6 +1951,7 @@
   {
     "id": 64,
     "area": "Leonida Keys",
+    "size": "moment",
     "parts": [
       {
         "place": "Jason's house, Key Lento",
@@ -1907,6 +1971,7 @@
   {
     "id": 65,
     "area": "Kelly County",
+    "size": "watch",
     "parts": [
       {
         "place": "Port Gellhorn. Check Stuck? for the place",
@@ -1926,6 +1991,7 @@
   {
     "id": 66,
     "area": "Mariana County",
+    "size": "mission",
     "parts": [
       {
         "place": "The marked place in Capri",
@@ -1958,6 +2024,7 @@
   {
     "id": 67,
     "area": "Vice City",
+    "size": "mission",
     "parts": [
       {
         "place": "Your phone, then five places around Vice City",
@@ -1977,6 +2044,7 @@
   {
     "id": 68,
     "area": "Vice City",
+    "size": "moment",
     "parts": [
       {
         "place": "The yard behind the Pay 'n' Spray, La Perle, northern Vice City",

@@ -23,6 +23,7 @@ export const fixtureDraft = [
   {
     id: 1,
     area: "North",
+    size: "mission",
     kind: "mission",
     title: "Zebra Parade",
     names: ["Zebra"],
@@ -32,6 +33,7 @@ export const fixtureDraft = [
   {
     id: 2,
     area: "North",
+    size: "job",
     kind: "mission",
     title: "Quiet Teapot",
     names: ["Teapot"],
@@ -45,6 +47,7 @@ export const fixtureDraft = [
   {
     id: 3,
     area: "Coast",
+    size: "watch",
     kind: "encounter",
     title: "Velvet Anchor",
     names: ["Anchor"],

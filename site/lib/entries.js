@@ -3,6 +3,9 @@
 // The story's chapters. Nothing new opens in the last one, but a visitor can still be on it.
 const STORY_CHAPTERS = 5;
 
+// How much there is to do, never what it is.
+export const SIZES = { watch: "Just watch", moment: "Quick moment", job: "Short job", mission: "Full mission" };
+
 // "either" has no words: a character is only named when it matters.
 const WHO = { Jason: "Jason only", Lucia: "Lucia only", both: "Jason and Lucia together" };
 
@@ -42,9 +45,11 @@ export function openParts(entry, chapter) {
 const isOpen = (entry, chapter) => openParts(entry, chapter).length > 0;
 const earliestChapter = (entry) => Math.min(...entry.parts.map((p) => p.chapter));
 
-export function visibleGroups(entries, chapter) {
+const NONE = new Set();
+
+export function visibleGroups(entries, chapter, hiddenSizes = NONE) {
   const visible = entries
-    .filter((entry) => isOpen(entry, chapter))
+    .filter((entry) => isOpen(entry, chapter) && !hiddenSizes.has(entry.size))
     .sort((a, b) => a.area.localeCompare(b.area, "en") || earliestChapter(a) - earliestChapter(b) || a.id - b.id);
   // Not Map.groupBy, which older phone browsers lack.
   const groups = [];
@@ -59,8 +64,10 @@ export function lastChapter(entries) {
   return Math.max(STORY_CHAPTERS, ...entries.flatMap((entry) => entry.parts.map((p) => p.chapter)));
 }
 
-export function countDone(entries, chapter, ticks) {
-  const visible = entries.filter((entry) => isOpen(entry, chapter));
+export function countDone(entries, chapter, ticks, { skipped = NONE, hiddenSizes = NONE } = {}) {
+  const visible = entries.filter(
+    (entry) => isOpen(entry, chapter) && !hiddenSizes.has(entry.size) && !skipped.has(entry.id),
+  );
   const done = visible.filter((entry) => entry.parts.every((_, i) => ticks.has(`${entry.id}.${i + 1}`)));
   return { done: done.length, total: visible.length };
 }

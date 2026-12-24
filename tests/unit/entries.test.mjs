@@ -22,7 +22,7 @@ const plain = {
 };
 
 // A bare entry: its id, area and the chapter each part opens in.
-const entry = (id, area, ...chapters) => ({ id, area, parts: chapters.map((chapter) => ({ ...plain, chapter })) });
+const entry = (id, area, ...chapters) => ({ id, area, size: "job", parts: chapters.map((chapter) => ({ ...plain, chapter })) });
 const shape = (groups) => groups.map((g) => [g.area, g.entries.map((e) => e.id)]);
 
 describe("wording", () => {
@@ -104,6 +104,15 @@ describe("filtering", () => {
   test("an entry is done only when every part is ticked", () => {
     assert.deepEqual(countDone(entries, 2, new Set(["2.1", "2.2"])), { done: 0, total: 3 });
     assert.deepEqual(countDone(entries, 3, new Set(["2.1", "2.2", "2.3"])), { done: 1, total: 3 });
+  });
+  test("a hidden size is not listed or counted", () => {
+    const hidden = new Set(["watch"]);
+    assert.deepEqual(shape(visibleGroups(entries, 2, hidden)), [["North", [1, 2]]]);
+    assert.deepEqual(countDone(entries, 2, new Set(["1.1", "3.1"]), { hiddenSizes: hidden }), { done: 1, total: 2 });
+    assert.deepEqual(visibleGroups(entries, 2, new Set(["watch", "job", "mission"])), []);
+  });
+  test("a skipped entry stays listed but is not counted, even when ticked", () => {
+    assert.deepEqual(countDone(entries, 2, new Set(["1.1", "3.1"]), { skipped: new Set([3]) }), { done: 1, total: 2 });
   });
   test("hidden entries are not counted, even when ticked", () => {
     assert.deepEqual(countDone(entries, 1, new Set(["1.1", "2.1", "2.2", "2.3"])), { done: 1, total: 2 });

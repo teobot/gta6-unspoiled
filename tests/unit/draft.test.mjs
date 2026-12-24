@@ -54,6 +54,10 @@ describe("scrambling", () => {
 
 describe("rules", () => {
   test("the fixture is valid", () => assertValid(() => {}));
+  test("size is one of the four", () => {
+    for (const size of [undefined, null, "", "huge", "Just watch"]) assertProblem((d) => { d[0].size = size; }, 1);
+    for (const size of ["watch", "moment", "job", "mission"]) assertValid((d) => { d[0].size = size; });
+  });
   test("ids are unique", () => assertProblem((d) => { d[1].id = 1; }, 1));
   test("ids are whole numbers from 1", () => {
     assertProblem((d) => { d[0].id = 0; }, 0);
@@ -244,7 +248,7 @@ describe("command line", () => {
   let copy, draftFile;
   beforeEach(() => {
     copy = join(tmp, "project");
-    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/scramble.js"]) {
+    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/scramble.js"]) {
       mkdirSync(join(copy, file, ".."), { recursive: true });
       copyFileSync(join(project, file), join(copy, file));
     }

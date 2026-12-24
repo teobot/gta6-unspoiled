@@ -19,13 +19,19 @@ Then open http://localhost:4173. Press Ctrl+C in the terminal to stop.
 
 Opening `index.html` by double-clicking won't show the list.
 
+## Skipping entries
+
+**Skip** shrinks an entry to one grey line and takes it out of your total. **Undo** brings it back, tick and all.
+
+To see what might not be worth the trip, tick **Show how much there is to do**. Each entry then says Just watch, Quick moment, Short job or Full mission, and you can leave out a whole type. It is off at first because even that is a small hint.
+
 ## Your ticks
 
-Ticks belong to the address you use, so stick to one.
+Ticks and skips belong to the address you use, so stick to one.
 
 When you run it yourself, a phone on the same network can use the computer's network address. `npm start` shows it, and it looks like `http://192.168.1.20:4173`.
 
-**Copy my progress** makes a link that adds your ticks wherever you open it. The link starts with the address you copied it from. When the address changes, put the `#p=…` part after the new one, like this: `http://192.168.1.20:4173/#p=…`
+**Copy my progress** makes a link that adds your ticks and skips wherever you open it. The link starts with the address you copied it from. When the address changes, put the `#p=…` part after the new one, like this: `http://192.168.1.20:4173/#p=…`
 
 ## Staying unspoiled
 
@@ -41,7 +47,7 @@ These steps are for whoever edits the list. The draft is full of spoilers.
    node tools/draft.mjs unpack ../unspoiled-draft.json
    ```
 
-2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases.
+2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases. `size` says how much there is to do: `watch`, `moment`, `job` or `mission`.
 
 3. Pack it, then run the three checks. The page tests need Google Chrome.
 

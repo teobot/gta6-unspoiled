@@ -22,7 +22,7 @@ test("starts at chapter 1 and hides later entries", async ({ page }) => {
   await expect(chapter(page)).toHaveText("1");
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Coast", "North"]);
   await expect(entry(page, 1)).toContainText("Gone after Chapter 1");
-  await expect(entry(page, 3)).toHaveText("#3Open waterNeeds a boatStuck?Spoiler");
+  await expect(entry(page, 3)).toHaveText("#3Open waterNeeds a boatSkipStuck?Spoiler");
   const source = await page.content();
   for (const text of ['data-entry="2"', "Corner diner", "Bus depot", "Hill road lay-by"]) {
     expect(source).not.toContain(text);
@@ -45,7 +45,7 @@ test("chapter switch reveals entries and stops at the last chapter", async ({ pa
   // Entry 1 can no longer be done, but may already have been.
   await expect(entry(page, 1)).toBeVisible();
   await expect(entry(page, 2)).toHaveText(
-    "#2Corner dinerFrom Chapter 2Bus depotFrom Chapter 2More parts open laterSpoiler",
+    "#2Corner dinerFrom Chapter 2Bus depotFrom Chapter 2More parts open laterSkipSpoiler",
   );
   await expect(box(page, "Entry 2, part 1: Corner diner, done")).toBeVisible();
   await expect(box(page, "Entry 2, part 2: Bus depot, done")).toBeVisible();
@@ -365,6 +365,8 @@ test("works by keyboard", async ({ page }) => {
   // The - button is disabled at chapter 1, so + comes first.
   await page.keyboard.press("Tab");
   await expect(next(page)).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("checkbox", { name: "Show how much there is to do (a small hint)" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(box(page, WATER)).toBeFocused();
   await expect(box(page, WATER)).toHaveAccessibleName(WATER);

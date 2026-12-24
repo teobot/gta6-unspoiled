@@ -16,7 +16,11 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | A character shows only when it has to be Jason, Lucia or both | Someone may wonder whether either works |
 | "Check Stuck?" is said once at the top, and on parts where something can be lost for good (also 5, 37, 38 and 55) | Someone who skips the top line may turn up without an item |
 | One Stuck? or Spoiler button opens every part of that entry you have reached | Being stuck on part 1 also shows the steps for later parts |
-| Opening someone else's progress link adds their ticks, with no undo | You untick them by hand |
+| Opening someone else's progress link adds their ticks and skips, with no undo for the lot | You untick them by hand |
+| The tags that say how much there is to do are estimates, as most guides give no times. Up to about 15 minutes in one go is a Short job, even if the game calls it a mission | A few feel longer or shorter |
+| The tags are off at first, and leaving out a type only works while they show | One more tap |
+| Which types to list and whether tags show stay on one device. A progress link does not carry them | You set them again |
+| A skipped entry stays as one line in its place, and its tick is kept but not counted | The list stays a little longer |
 
 ## The list
 

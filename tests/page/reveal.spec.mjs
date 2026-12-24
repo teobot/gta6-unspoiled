@@ -62,8 +62,8 @@ test("stuck shows steps and never the title", async ({ page }) => {
 
 test("stuck appears only where an open part has steps", async ({ page }) => {
   await openPage(page);
-  await expect(entry(page, 3).locator(".tags button")).toHaveText(["Stuck?", "Spoiler"]);
-  await expect(entry(page, 1).locator(".tags button")).toHaveText(["Spoiler"]);
+  await expect(entry(page, 3).locator(".tags button")).toHaveText(["Skip", "Stuck?", "Spoiler"]);
+  await expect(entry(page, 1).locator(".tags button")).toHaveText(["Skip", "Spoiler"]);
 });
 
 test("closing removes the text from the page", async ({ page }) => {
