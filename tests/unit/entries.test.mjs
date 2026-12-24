@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { countDone, lastChapter, openParts, visibleGroups, whenText } from "../../site/lib/entries.js";
+import { countDone, isPast, lastChapter, openParts, visibleGroups, whenText } from "../../site/lib/entries.js";
 import { packDraft } from "../../tools/draft.mjs";
 import { fixtureDraft } from "../fixtures/draft.mjs";
 
@@ -58,6 +58,26 @@ describe("wording", () => {
   });
 });
 
+describe("what may be gone", () => {
+  // [part, the chapter the visitor is on, past, wording]
+  const cases = [
+    [{ until: 2 }, 2, false, ["Gone after Chapter 2"]],
+    [{ until: 2 }, 3, true, ["Gone after Chapter 2"]],
+    [{ until: 2, urgent: true }, 2, false, ["Gone after Chapter 2", "Don't put this off"]],
+    [{ until: 2, urgent: true }, 3, true, ["Gone after Chapter 2"]],
+    [{ chapter: 2, urgent: true }, 2, false, ["From Chapter 2", "Don't put this off"]],
+    [{ chapter: 2, urgent: true }, 3, true, ["From Chapter 2", "May be gone by now"]],
+    [{ chapter: 2, unconfirmed: true }, 5, false, ["From Chapter 2", "Unconfirmed"]],
+    [{}, 5, false, ["Any time"]],
+  ];
+  for (const [change, chapter, past, wording] of cases) {
+    test(`${JSON.stringify(change)} in chapter ${chapter}`, () => {
+      assert.equal(isPast({ ...plain, ...change }, chapter), past);
+      assert.deepEqual(whenText({ ...plain, ...change }, chapter), wording);
+    });
+  }
+});
+
 describe("filtering", () => {
   test("open parts are numbered from 1", () => {
     assert.deepEqual(openParts(entries[1], 2).map((p) => p.number), [1, 2]);
@@ -77,9 +97,9 @@ describe("filtering", () => {
     assert.deepEqual(shape(visibleGroups(list, 3)), [["East", [9, 2, 4]], ["West", [10]]]);
     assert.deepEqual(list, before);
   });
-  test("the last chapter is the latest one anything opens in", () => {
-    assert.equal(lastChapter(entries), 3);
-    assert.equal(lastChapter([]), 1);
+  test("the chapters run to the end of the story, even where nothing new opens", () => {
+    assert.equal(lastChapter(entries), 5);
+    assert.equal(lastChapter([]), 5);
   });
   test("an entry is done only when every part is ticked", () => {
     assert.deepEqual(countDone(entries, 2, new Set(["2.1", "2.2"])), { done: 0, total: 3 });

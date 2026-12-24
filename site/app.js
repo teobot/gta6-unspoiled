@@ -1,5 +1,5 @@
 // Wires the page together: loads the list, draws it, and keeps the ticks and chapter.
-import { countDone, lastChapter, openParts, visibleGroups, whenText } from "./lib/entries.js";
+import { countDone, isPast, lastChapter, openParts, visibleGroups, whenText } from "./lib/entries.js";
 import { decodeProgress, encodeProgress, isProgressLink, loadProgress, mergeProgress, saveProgress } from "./lib/progress.js";
 import { createTag } from "./lib/reveal.js";
 
@@ -127,13 +127,14 @@ function drawPart(entry, { part, number }, isFirst) {
   box.setAttribute("aria-label", `${name}: ${part.place}, done`);
   box.setAttribute("aria-describedby", `when-${tick}`);
 
-  const canBeLost = part.until !== null || part.urgent;
-  return make("div", { className: "part" },
+  const past = isPast(part, chapter);
+  const canBeLost = !past && (part.until !== null || part.urgent);
+  return make("div", { className: past ? "part past" : "part" },
     box,
     make("span", { className: "number" }, isFirst ? `#${entry.id}` : ""),
     make("div", { className: "text" },
       make("label", { className: "place", htmlFor: box.id }, part.place),
-      make("p", { className: canBeLost ? "when can-be-lost" : "when", id: `when-${tick}` }, whenText(part).join(" · ")),
+      make("p", { className: canBeLost ? "when can-be-lost" : "when", id: `when-${tick}` }, whenText(part, chapter).join(" · ")),
     ),
   );
 }

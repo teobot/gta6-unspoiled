@@ -29,6 +29,11 @@ test("starts at chapter 1 and hides later entries", async ({ page }) => {
   }
 });
 
+// The fixture's last part opens in chapter 3. The story goes on to chapter 5.
+const goToEnd = async (page) => {
+  while (await next(page).isVisible()) await next(page).click();
+};
+
 test("chapter switch reveals entries and stops at the last chapter", async ({ page }) => {
   await openPage(page);
   await expect(back(page)).toBeDisabled();
@@ -50,12 +55,17 @@ test("chapter switch reveals entries and stops at the last chapter", async ({ pa
 
   await next(page).click();
   await expect(chapter(page)).toHaveText("3");
-  await expect(next(page)).toHaveCount(0);
   await expect(box(page, "Entry 2, part 3: Hill road lay-by, done")).toBeVisible();
   await expect(entry(page, 2)).not.toContainText("More parts open later");
+
+  // Nothing new opens after this, but a visitor on chapter 5 can still say so.
+  await goToEnd(page);
+  await expect(chapter(page)).toHaveText("5");
+  await expect(next(page)).toHaveCount(0);
+  await expect(count(page)).toHaveText("0 of 3 done");
   expect(await page.innerText("body")).not.toMatch(givesAwayTotal);
 
-  await back(page).click();
+  for (let i = 0; i < 3; i++) await back(page).click();
   await expect(chapter(page)).toHaveText("2");
   await expect(next(page)).toBeVisible();
   await expect(entry(page, 2)).not.toContainText("Hill road lay-by");
@@ -92,11 +102,40 @@ test("ticks and chapter survive a reload", async ({ page }) => {
 test("a saved chapter beyond the last one shows the last one", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("unspoiled.v1", '{"chapter":99,"ticks":["3.1"]}'));
   await openPage(page);
-  await expect(chapter(page)).toHaveText("3");
+  await expect(chapter(page)).toHaveText("5");
   await expect(next(page)).toHaveCount(0);
   await expect(count(page)).toHaveText("1 of 3 done");
   await back(page).click();
-  await expect(chapter(page)).toHaveText("2");
+  await expect(chapter(page)).toHaveText("4");
+});
+
+test("greys out what may be gone, and it still works", async ({ page }) => {
+  const draft = structuredClone(fixtureDraft);
+  draft[2].parts[0].urgent = true;
+  await openPage(page, { draft });
+  const look = (id) => entry(page, id).locator(".part").first().evaluate((part) => ({
+    place: getComputedStyle(part.querySelector(".place")).color,
+    when: getComputedStyle(part.querySelector(".when")).color,
+  }));
+  const now = [await look(1), await look(3)];
+  await expect(entry(page, 3)).toContainText("Don't put this off");
+
+  await next(page).click();
+  const usual = await look(2);
+  for (const [index, id] of [1, 3].entries()) {
+    const later = await look(id);
+    expect(later.place).not.toBe(now[index].place);
+    expect(later.when).not.toBe(now[index].when);
+    expect(later.place).not.toBe(usual.place);
+  }
+  await expect(entry(page, 1)).toContainText("Gone after Chapter 1");
+  await expect(entry(page, 3)).toContainText("May be gone by now");
+  await expect(entry(page, 3)).not.toContainText("Don't put this off");
+
+  await box(page, WATER).check();
+  await expect(count(page)).toHaveText("1 of 3 done");
+  await entry(page, 3).getByRole("button", { name: "Spoiler" }).click();
+  await expect(entry(page, 3)).toContainText("Something soft drifts past.");
 });
 
 test("ticks made in two tabs are both kept", async ({ page, context }) => {
@@ -306,7 +345,7 @@ test("works from a sub-folder and asks no other site for anything", async ({ pag
 test("fits a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await openPage(page);
-  for (const number of ["1", "2", "3"]) {
+  for (const number of ["1", "2", "3", "4", "5"]) {
     await expect(chapter(page)).toHaveText(number);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
     // It stays on screen while scrolling, so it must stay one row high.
@@ -316,7 +355,7 @@ test("fits a phone", async ({ page }) => {
       expect(height).toBeGreaterThanOrEqual(44);
       expect(width).toBeGreaterThanOrEqual(44);
     }
-    if (number !== "3") await next(page).click();
+    if (number !== "5") await next(page).click();
   }
 });
 
@@ -342,22 +381,22 @@ test("keyboard focus stays with the chapter switch", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(chapter(page)).toHaveText("2");
   await expect(next(page)).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(chapter(page)).toHaveText("3");
+  for (let i = 0; i < 3; i++) await page.keyboard.press("Enter");
+  await expect(chapter(page)).toHaveText("5");
   await expect(chapter(page)).toBeFocused();
   // A further press must not send the visitor back.
   await page.keyboard.press("Enter");
-  await expect(chapter(page)).toHaveText("3");
+  await expect(chapter(page)).toHaveText("5");
 
   await page.keyboard.press("Shift+Tab");
   await expect(back(page)).toBeFocused();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Enter");
+  for (let i = 0; i < 4; i++) await page.keyboard.press("Enter");
   await expect(chapter(page)).toHaveText("1");
   await expect(chapter(page)).toBeFocused();
 });
 
-const HINT = "Later entries stay hidden until you get there. " +
+const HINT = "The list is grouped by area, so the numbers aren't in order. " +
+  "Later entries stay hidden until you get there, and grey ones may be gone by now. " +
   "Check Stuck? before you set off: it says what to bring or do first, never what you'll find. " +
   "Unconfirmed means the guides disagree or don't say for sure.";
 

@@ -1,5 +1,8 @@
 // The visible wording, which entries show at a chapter, and how they are counted.
 
+// The story's chapters. Nothing new opens in the last one, but a visitor can still be on it.
+const STORY_CHAPTERS = 5;
+
 // "either" has no words: a character is only named when it matters.
 const WHO = { Jason: "Jason only", Lucia: "Lucia only", both: "Jason and Lucia together" };
 
@@ -7,11 +10,19 @@ const WHO = { Jason: "Jason only", Lucia: "Lucia only", both: "Jason and Lucia t
 const joined = (items) =>
   items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
-export function whenText(part) {
+// Whether a visitor on this chapter may have missed it: its last chapter is over, or it can be
+// lost at a moment no guide pins down and the chapter it opened in is over.
+export function isPast(part, chapter) {
+  return part.until !== null ? part.until < chapter : part.urgent && part.chapter < chapter;
+}
+
+export function whenText(part, chapter = part.chapter) {
+  const past = isPast(part, chapter);
   const lines = [
     part.chapter > 1 && (part.mayOpenEarlier ? `Opens by Chapter ${part.chapter}` : `From Chapter ${part.chapter}`),
     part.until !== null && `Gone after Chapter ${part.until}`,
-    part.urgent && "Don't put this off",
+    part.urgent && !past && "Don't put this off",
+    part.until === null && past && "May be gone by now",
     part.who !== null && WHO[part.who],
     part.time,
     part.needs.length > 0 && `Needs ${joined(part.needs)}`,
@@ -45,7 +56,7 @@ export function visibleGroups(entries, chapter) {
 }
 
 export function lastChapter(entries) {
-  return Math.max(1, ...entries.flatMap((entry) => entry.parts.map((p) => p.chapter)));
+  return Math.max(STORY_CHAPTERS, ...entries.flatMap((entry) => entry.parts.map((p) => p.chapter)));
 }
 
 export function countDone(entries, chapter, ticks) {

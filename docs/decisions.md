@@ -7,7 +7,8 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | Decision | If it's wrong |
 |---|---|
 | Pasting a progress link into an open tab works too | A few extra lines of code |
-| The chapter control stops at the last chapter that opens an entry | Nothing |
+| The chapter control runs to Chapter 5, although nothing new opens there | Nothing |
+| An entry turns grey once its last chapter is over, or, where no guide says exactly when it goes, once the chapter it opened in is over. It still works | A few grey ones may still be there |
 | A failed save is kept and tried again, so two tabs can't wipe each other's ticks | Nothing |
 | The progress link leaves the address bar only once it is saved | With storage blocked, an untick can come back on reload |
 | "Opens by Chapter 3" marks a careful guess, because no guide states the chapter | A few entries may open earlier than you look |

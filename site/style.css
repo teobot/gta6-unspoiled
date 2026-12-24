@@ -7,6 +7,8 @@
   --line: #3b4542;
   --paint: #f3f5ee;
   --faded: #aab5af;
+  /* Dimmer than faded, and still easy to read on the road. */
+  --past: #84908a;
   --green: #0a5c43;
   --yellow: #ffcf33;
   /* The road-sign faces that come with Windows, Apple devices and Android. */
@@ -212,6 +214,10 @@ li + li { border-top: 1px solid var(--line); }
 
 .when, .later { color: var(--faded); }
 .can-be-lost { color: var(--yellow); }
+
+/* May be gone by now. Everything in it still works. */
+.past :is(.number, .place, .when) { color: var(--past); }
+.past .place { font-weight: 400; }
 
 .later, .tags { margin-left: calc(var(--target) + var(--number) + 2 * var(--gap)); }
 .later { margin-top: 0.75rem; }
