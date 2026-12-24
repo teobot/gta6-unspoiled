@@ -15,7 +15,7 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | "Unconfirmed" covers guides that disagree and facts that rest on one guide | Nothing |
 | A character shows only when it has to be Jason, Lucia or both | Someone may wonder whether either works |
 | "Check Stuck?" is said once at the top, and on parts where something can be lost for good (also 3, 5, 37, 38, 55 and 56) | Someone who skips the top line may turn up without an item |
-| One Stuck? or Spoiler button opens every part of that entry you have reached | Being stuck on part 1 also shows the steps for later parts |
+| One Stuck?, Done it? or Spoiler button opens every part of that entry you have reached | Being stuck on part 1 also shows the steps for later parts |
 | Opening someone else's progress link adds their ticks and skips, with no undo for the lot | You untick them by hand |
 | The tags that say how much there is to do are estimates, as most guides give no times. Up to about 15 minutes in one go is a Short job, even if the game calls it a mission | A few feel longer or shorter |
 | The tags are off at first, and leaving out a type only works while they show | One more tap |
@@ -39,6 +39,28 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | 34.1, 36.1, 49.1 and 56.1 were reworded, because their words did not match where they are | Nothing |
 | The page doesn't link to the sites its positions come from, because they show spoilers | Someone has to search for them |
 
+## The game clock
+
+| Decision | If it's wrong |
+|---|---|
+| A game minute takes 6 real seconds. Four guide sites agree, but only one says it timed it, and only roughly | Countdowns drift. One number in `site/lib/hours.js` fixes it |
+| "At night", "In daylight", "In the morning" and "Afternoon or evening" count as 9pm to 5am, 7am to 7pm, 6am to noon and noon to 9pm. That is a rough reading of the words, so those entries only say "probably" and "roughly" | You turn up a little early or late |
+| Countdowns are in real minutes, not game ones | Someone reads them as game minutes. The box to set the clock says so |
+| Time left is rounded down, and time to wait is rounded up | You arrive a minute early |
+| "After 9pm" has no known end, so after midnight it says "May still be open" | You check for yourself |
+| The clock stops after three hours of running. Pauses don't count | You set it again |
+| The clock is saved apart from the ticks, on one device. A progress link does not carry it | You set it again on the other device |
+| 56 says its hours are in Stuck? and has no countdown | You open Stuck? to plan it |
+
+## The clues
+
+| Decision | If it's wrong |
+|---|---|
+| Staying unspoiled comes first: a clue that helped a stranger guess was dropped, even if it was easy to recognise | Some entries have no **Done it?** button |
+| Each clue passed two tests by helpers who hadn't written it: strangers guessed no better with it on average, and readers told what happens picked it out of ten in at least two tries out of three | Someone who played it may still not recognise it |
+| Kelly County comes first: 15 of its 23 parts have a clue. The other areas wait until a player has said whether these work | Most entries have no **Done it?** button yet |
+| A clue goes with a part, not a whole entry, because ticks do too | More clues to write |
+
 ## The list
 
 | Decision | If it's wrong |
@@ -46,7 +68,7 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | Five other things that can be lost for good were first left out, because they are not clearly side missions or encounters. They are now included as 64 to 68 | Nothing |
 | Stuck? holds only a needed action, an item or an exact spot. That still covers 65 of 68 entries | The button stands out less |
 | Where a landmark gives the event away, the page shows the street or area and Stuck? has the landmark | Some spots take longer to find |
-| Time windows stay visible. 48.3, 52.1 and 57.2 say "At night" and 56 says "At certain hours", with the hours in Stuck? | Those entries are easier to guess |
+| Time windows stay visible. 48.3, 52.1 and 57.2 say "At night" and 56 says "At certain hours, listed in Stuck?" | Those entries are easier to guess |
 | Conditions use one set of neutral phrases | Lines get a little longer |
 | 29.1 has one condition in Stuck? only, because it gave too much away | You may have to come back |
 | Where guides give two places, both are shown | Nothing |

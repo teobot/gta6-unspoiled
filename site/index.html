@@ -33,9 +33,18 @@
         <button type="button" id="next" aria-label="Next chapter">+</button>
       </div>
       <p id="count" role="status"></p>
+      <div id="clock" hidden>
+        <p><span id="clock-label">Game time</span> <span id="clock-time"></span></p>
+        <button type="button" id="clock-pause">Pause</button>
+        <button type="button" id="clock-change">Change</button>
+      </div>
     </div>
-    <p id="hint">The list is grouped by area, so the numbers aren't in order. Later entries stay hidden until you get there, and grey ones may be gone by now. Check Stuck? before you set off: it says what to bring or do first, never what you'll find. Unconfirmed means the guides disagree or don't say for sure.</p>
-    <button type="button" id="open-map" hidden>Open the map</button>
+    <p id="hint">The list is grouped by area, so the numbers aren't in order. Later entries stay hidden until you get there, and grey ones may be gone by now. Check Stuck? before you set off: it says what to bring or do first, never what you'll find. Done it? gives a clue that should only make sense once you've played it. If no hours are given, no guide mentions any. Unconfirmed means the guides disagree or don't say for sure.</p>
+    <div id="tools" hidden>
+      <button type="button" id="open-map" hidden>Open the map</button>
+      <button type="button" id="set-clock">Set game clock</button>
+    </div>
+    <p id="clock-note" role="status"></p>
     <div id="sizes" hidden>
       <label><input type="checkbox" id="show-sizes"> Show how much there is to do (a small hint)</label>
       <fieldset id="size-filter" hidden>
@@ -57,6 +66,31 @@
       </div>
     </div>
   </main>
+
+  <dialog id="clock-box" aria-labelledby="clock-title">
+    <form method="dialog" novalidate>
+      <h2 id="clock-title">What time is it in the game?</h2>
+      <div class="clock-entry">
+        <input type="text" id="clock-input" aria-label="Game time" aria-describedby="clock-error" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8:42">
+        <label><input type="radio" name="half" value="am"> am</label>
+        <label><input type="radio" name="half" value="pm"> pm</label>
+        <button type="submit">Start</button>
+      </div>
+      <p id="clock-error" role="alert"></p>
+      <p>Just slept? Tap the time you woke up.</p>
+      <div class="clock-wake">
+        <button type="button" data-minute="420">7:00am</button>
+        <button type="button" data-minute="750">12:30pm</button>
+        <button type="button" data-minute="1080">6:00pm</button>
+        <button type="button" data-minute="1">12:01am</button>
+      </div>
+      <p class="clock-help"><span id="clock-age" hidden></span> A game hour takes about 6 minutes, and a game day about 2 hours 24 minutes. This clock can't tell when you pause the game or open its map, so pause it here too, or set it again. The minutes in the list are real ones.</p>
+      <div class="clock-end">
+        <button type="button" id="clock-cancel">Cancel</button>
+        <button type="button" id="clock-off" hidden>Turn off</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="map" aria-label="Map">
     <div class="map-top">

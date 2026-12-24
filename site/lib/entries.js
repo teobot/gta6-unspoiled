@@ -19,6 +19,7 @@ export function isPast(part, chapter) {
   return part.until !== null ? part.until < chapter : part.urgent && part.chapter < chapter;
 }
 
+// Everything about when, except the hours, which have a line of their own.
 export function whenText(part, chapter = part.chapter) {
   const past = isPast(part, chapter);
   const lines = [
@@ -32,7 +33,7 @@ export function whenText(part, chapter = part.chapter) {
     part.edition !== null && `${part.edition} only`,
     part.unconfirmed && "Unconfirmed",
   ].filter(Boolean);
-  return lines.length > 0 ? lines : ["Any time"];
+  return lines.length > 0 || part.hours ? lines : ["Any time"];
 }
 
 // The parts that have opened by this chapter, keeping their own numbers.

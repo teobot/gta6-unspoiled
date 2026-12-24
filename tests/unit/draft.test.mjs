@@ -102,6 +102,21 @@ describe("rules", () => {
     assertProblem((d) => { d[0].parts[0].mayOpenEarlier = true; }, 1);
     assertValid((d) => { d[1].parts[0].mayOpenEarlier = true; });
   });
+  test("hours are required, and hours or null", () => {
+    const hours = (value) => (d) => { d[0].parts[0].hours = value; };
+    assertProblem((d) => { delete d[0].parts[0].hours; }, 1);
+    assertProblem(hours("9pm"), 1);
+    assertProblem(hours({ period: "Zebra", toFinish: false }), 1);
+    assertValid(hours({ from: 1260, to: 240, toFinish: false }));
+    assertValid(hours({ period: "night", toFinish: true }));
+  });
+  test("a clue is required, and text or null", () => {
+    const clue = (value) => (d) => { d[0].parts[0].clue = value; };
+    assertProblem((d) => { delete d[0].parts[0].clue; }, 1);
+    assertProblem(clue(""), 1);
+    assertProblem(clue(["Zebra"]), 1);
+    assertValid(clue("The hats matched."));
+  });
   test("who is one of the listed values", () => {
     assertProblem((d) => { d[0].parts[0].who = "Zebra"; }, 1);
     for (const who of ["either", "Jason", "Lucia", "both", null]) assertValid((d) => { d[0].parts[0].who = who; });
@@ -199,6 +214,34 @@ describe("packing", () => {
     assert.deepEqual(Object.keys(read("research/3.txt")), ["kind", "names", "pickedBy", "parts"]);
     assert.deepEqual(readdirSync(data("h")).sort(), ["1-s.txt", "2-s.txt", "3-k.txt", "3-s.txt"]);
   });
+  test("a clue gets a file of its own, and the list says only that there is one", () => {
+    const draft = changed((d) => {
+      d[1].parts[1].clue = "It was heavier than it looked.";
+      d[1].parts[1].hours = { from: 1260, to: 240, toFinish: false };
+    });
+    packDraft(draft, tmp);
+    const raw = readFileSync(data("entries.json"), "utf8");
+    assert.ok(!raw.includes("heavier"));
+    const parts = JSON.parse(raw)[1].parts;
+    assert.deepEqual(parts.map((p) => p.clue), [false, true, false]);
+    assert.deepEqual(parts.map((p) => p.hours), [null, { from: 1260, to: 240, toFinish: false }, null]);
+    assert.deepEqual(unscramble(readFileSync(data("h/2-c.txt"), "utf8")), { parts: [null, "It was heavier than it looked.", null] });
+    assert.deepEqual(unpackDraft(tmp), draft);
+  });
+  test("re-packing without clues removes the old clue file", () => {
+    packDraft(changed((d) => { d[2].parts[0].clue = "Nobody waved."; }), tmp);
+    assert.ok(existsSync(data("h/3-c.txt")));
+    packDraft(fixtureDraft, tmp);
+    assert.ok(!existsSync(data("h/3-c.txt")));
+    assert.equal(unpackDraft(tmp)[2].parts[0].clue, null);
+  });
+  test("a list packed before hours and clues existed still unpacks", () => {
+    packDraft(fixtureDraft, tmp);
+    const list = JSON.parse(readFileSync(data("entries.json"), "utf8"));
+    for (const { parts } of list) for (const part of parts) { delete part.hours; delete part.clue; }
+    writeFileSync(data("entries.json"), JSON.stringify(list));
+    assert.deepEqual(unpackDraft(tmp), fixtureDraft);
+  });
   test("re-packing without steps removes the old stuck file", () => {
     packDraft(fixtureDraft, tmp);
     assert.ok(existsSync(data("h/3-k.txt")));
@@ -276,7 +319,7 @@ describe("command line", () => {
   let copy, draftFile;
   beforeEach(() => {
     copy = join(tmp, "project");
-    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/map.js", "site/lib/scramble.js"]) {
+    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/hours.js", "site/lib/map.js", "site/lib/scramble.js"]) {
       mkdirSync(join(copy, file, ".."), { recursive: true });
       copyFileSync(join(project, file), join(copy, file));
     }

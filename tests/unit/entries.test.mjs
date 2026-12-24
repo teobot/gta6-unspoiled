@@ -46,6 +46,11 @@ describe("wording", () => {
   for (const [change, expected] of cases) {
     test(JSON.stringify(change), () => assert.deepEqual(whenText({ ...plain, ...change }), expected));
   }
+  test("hours have a line of their own, so the rest doesn't say Any time", () => {
+    const hours = { from: 1260, to: 240, toFinish: false };
+    assert.deepEqual(whenText({ ...plain, hours }), []);
+    assert.deepEqual(whenText({ ...plain, hours, until: 1 }), ["Gone after Chapter 1"]);
+  });
   test("everything at once keeps its order", () => {
     const full = {
       chapter: 2, until: 3, urgent: true, who: "both", time: "At night",

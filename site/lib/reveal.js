@@ -1,4 +1,4 @@
-// The Spoiler and Stuck? tags. Each fetches its hidden file when opened and forgets it when closed.
+// The Spoiler, Stuck? and Done it? tags. Each fetches its hidden file when opened and forgets it when closed.
 import { openParts } from "./entries.js";
 import { unscramble } from "./scramble.js";
 
@@ -7,7 +7,10 @@ const SLOW_MS = 200; // Faster loads than this say nothing, so that they do not 
 // Each accessible name starts with the visible text, so that voice control can find the button.
 const KINDS = {
   spoiler: { text: "Spoiler", name: (id) => `Spoiler: reveal entry ${id}`, file: "s" },
-  stuck: { text: "Stuck?", name: (id) => `Stuck? How to trigger entry ${id}`, file: "k" },
+  // field: the part's own word on whether the file has a line for it. A spoiler always does.
+  stuck: { text: "Stuck?", name: (id) => `Stuck? How to trigger entry ${id}`, file: "k", field: "stuck" },
+  // Should mean nothing to anyone who hasn't been there.
+  clue: { text: "Done it?", name: (id) => `Done it? A clue for entry ${id}`, file: "c", field: "clue" },
 };
 
 const make = (tag, properties) => Object.assign(document.createElement(tag), properties);
@@ -22,7 +25,8 @@ function checked(text) {
 function hiddenLines(hidden, entry, kind, chapter) {
   if (!Array.isArray(hidden.parts)) throw new Error("Missing parts");
   const open = openParts(entry, chapter);
-  const wanted = kind === "stuck" ? open.filter(({ part }) => part.stuck) : open;
+  const { field } = KINDS[kind];
+  const wanted = field ? open.filter(({ part }) => part[field]) : open;
   const lines = wanted.map(({ number }) => {
     const text = checked(hidden.parts[number - 1]);
     return line(entry.parts.length > 1 ? `Part ${number}: ${text}` : text);

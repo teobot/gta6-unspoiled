@@ -1,5 +1,6 @@
 // The full-screen map: draws the dots, zooms and pans, and fills the panel under them.
 import { whenText } from "./lib/entries.js";
+import { hoursText } from "./lib/hours.js";
 import { LABELS } from "./lib/labels.js";
 import { FRAME, LEVELS, mapSpots, squares } from "./lib/map.js";
 
@@ -26,8 +27,8 @@ const onPicture = ({ x, y }) => ({ x: (x - FRAME.left) / FRAME.width, y: (y - FR
 const clamp = (zoom, max = MAX_ZOOM) => Math.min(Math.max(zoom, MIN_ZOOM), max);
 const keyOf = ({ entry, part, number, spot }) => `${entry.id}.${number}.${part.spots.indexOf(spot)}`;
 
-// state() gives what the list is showing now.
-export function createMapView({ state, showInList, standIn }) {
+// state() gives what the list is showing now. The two countdown functions make and fill the list's own kind of line.
+export function createMapView({ state, countdownLine, showCountdown, showInList, standIn }) {
   const dialog = $("map");
   const viewport = $("map-viewport");
   const layer = $("map-layer");
@@ -128,8 +129,16 @@ export function createMapView({ state, showInList, standIn }) {
       afterClose = () => showInList(entry.id, number);
       dialog.close();
     });
+    const left = part.hours && countdownLine(`${entry.id}.${number}`);
+    if (left) {
+      left.removeAttribute("id"); // The list has that one.
+      left.setAttribute("aria-live", "off"); // The panel is read out when it changes, and this changes all the time.
+      showCountdown(left);
+    }
     $("map-panel").replaceChildren(...[
       make("p", { className: "place" }, `#${entry.id} ${part.place}`),
+      part.hours && make("p", { className: "hours" }, hoursText(part.hours)),
+      left,
       make("p", { className: "when" }, whenText(part, chapter).join(" · ")),
       done && make("p", {}, done),
       spot.around > 0 && make("p", {}, "Somewhere inside the circle"),

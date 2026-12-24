@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSyn
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SIZES } from "../site/lib/entries.js";
+import { isHours } from "../site/lib/hours.js";
 import { MAP } from "../site/lib/map.js";
 import { scramble, unscramble } from "../site/lib/scramble.js";
 import { findLeaks } from "./leaks.mjs";
@@ -43,6 +44,7 @@ const PART_FIELDS = {
   until: [(v) => v === null || Number.isInteger(v), "until must be a chapter number or null"],
   urgent: [isYesNo, "urgent must be true or false"],
   who: [(v) => [null, "either", "Jason", "Lucia", "both"].includes(v), "who is not one of the listed values"],
+  hours: [(v) => v === null || isHours(v), "hours must be null or in one of the two forms in site/lib/hours.js"],
   time: [isTextOrNull, "time must be text or null"],
   needs: [isTextList, "needs must be a list"],
   edition: [isTextOrNull, "edition must be text or null"],
@@ -50,6 +52,7 @@ const PART_FIELDS = {
   spots: [(v) => Array.isArray(v) && v.every(isSpot), "spots must be a list of { x, y, around } in whole map units"],
   what: [isText, "what is empty"],
   steps: [isTextOrNull, "steps must be text or null"],
+  clue: [isTextOrNull, "clue must be text or null"],
   sources: [isTextList, "sources must be a list of web addresses"],
   disagreement: [isTextOrNull, "disagreement must be text or null"],
 };
@@ -119,6 +122,7 @@ export function validateDraft(draft, existingIds) {
 const paths = (root, id) => ({
   spoiler: join(root, "site/data/h", `${id}-s.txt`),
   stuck: join(root, "site/data/h", `${id}-k.txt`),
+  clue: join(root, "site/data/h", `${id}-c.txt`),
   research: join(root, "research", `${id}.txt`),
 });
 
@@ -134,11 +138,13 @@ const visiblePart = (p) => ({
   until: p.until,
   urgent: p.urgent,
   who: p.who,
+  hours: p.hours,
   time: p.time,
   needs: p.needs,
   edition: p.edition,
   unconfirmed: p.unconfirmed,
   stuck: p.steps !== null,
+  clue: p.clue !== null,
   spots: p.spots,
 });
 
@@ -174,8 +180,10 @@ export function packDraft(draft, root) {
   for (const { id, title, kind, names, pickedBy, parts } of entries) {
     const path = paths(root, id);
     writeHidden(path.spoiler, { title, parts: parts.map((p) => p.what) });
-    if (parts.some((p) => p.steps !== null)) writeHidden(path.stuck, { parts: parts.map((p) => p.steps) });
-    else rmSync(path.stuck, { force: true });
+    for (const [file, field] of [[path.stuck, "steps"], [path.clue, "clue"]]) {
+      if (parts.some((p) => p[field] !== null)) writeHidden(file, { parts: parts.map((p) => p[field]) });
+      else rmSync(file, { force: true });
+    }
     writeHidden(path.research, {
       kind,
       names,
@@ -194,6 +202,7 @@ export function unpackDraft(root) {
     const spoiler = readHidden(path.spoiler);
     const research = readHidden(path.research);
     const steps = parts.some((p) => p.stuck) ? readHidden(path.stuck).parts : [];
+    const clues = parts.some((p) => p.clue) ? readHidden(path.clue).parts : [];
     return {
       id,
       area,
@@ -202,13 +211,15 @@ export function unpackDraft(root) {
       title: spoiler.title,
       names: research.names,
       pickedBy: research.pickedBy,
-      parts: parts.map(({ stuck, ...visible }, i) => ({
+      parts: parts.map(({ stuck, clue, ...visible }, i) => ({
         // Lists packed before these fields were added lack them.
         mayOpenEarlier: false,
+        hours: null,
         spots: [],
         ...visible,
         what: spoiler.parts[i],
         steps: stuck ? steps[i] : null,
+        clue: clue ? clues[i] : null,
         ...research.parts[i],
       })),
     };

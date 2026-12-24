@@ -11,11 +11,13 @@
         "until": null,
         "urgent": false,
         "who": "Lucia",
+        "hours": null,
         "time": "In stages · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 655,
@@ -31,11 +33,13 @@
         "until": null,
         "urgent": false,
         "who": "Lucia",
+        "hours": null,
         "time": "Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": []
       },
       {
@@ -45,11 +49,13 @@
         "until": null,
         "urgent": false,
         "who": "Lucia",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 664,
@@ -65,11 +71,13 @@
         "until": null,
         "urgent": false,
         "who": "Lucia",
+        "hours": null,
         "time": "A few game days after part 3 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 697,
@@ -85,11 +93,13 @@
         "until": null,
         "urgent": false,
         "who": "Lucia",
+        "hours": null,
         "time": "Once part 4 is done · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 680,
@@ -112,11 +122,17 @@
         "until": null,
         "urgent": true,
         "who": "either",
-        "time": "9pm to 4am · Not there every time · Check Stuck? before you go",
+        "hours": {
+          "from": 1260,
+          "to": 240,
+          "toFinish": false
+        },
+        "time": "Not there every time · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 732,
@@ -139,11 +155,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "Once you get a message · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 549,
@@ -159,11 +177,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "Once part 1 is done · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 549,
@@ -186,11 +206,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "Once the areas are on your map",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 613,
@@ -296,11 +318,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "After about 15 areas from part 1 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 360,
@@ -323,11 +347,13 @@
         "until": null,
         "urgent": false,
         "who": null,
+        "hours": null,
         "time": "Check Stuck? before you go · The follow-up can be lost for good",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 568,
@@ -350,11 +376,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 566,
@@ -370,11 +398,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "After about five from part 1 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 798,
@@ -390,11 +420,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "A game day after the rest of part 1 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 924,
@@ -410,11 +442,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once parts 1 to 3 are done",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 574,
@@ -430,11 +464,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once part 4 is done · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 567,
@@ -457,11 +493,13 @@
         "until": 1,
         "urgent": true,
         "who": "Jason",
+        "hours": null,
         "time": "Between starting and finishing entry 18, part 1 · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 574,
@@ -484,11 +522,13 @@
         "until": null,
         "urgent": false,
         "who": "both",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 506,
@@ -511,11 +551,13 @@
         "until": 4,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Check Stuck? as soon as Chapter 4 starts · Once you get a message · Go on your own",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 794,
@@ -538,11 +580,13 @@
         "until": null,
         "urgent": false,
         "who": null,
+        "hours": null,
         "time": "Not there every time",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 455,
@@ -570,11 +614,13 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Make a manual save first · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 344,
@@ -590,11 +636,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "A game day after part 1 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 669,
@@ -610,11 +658,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once you get a message, which can take weeks of game time",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": false,
+        "clue": true,
         "spots": [
           {
             "x": 428,
@@ -637,11 +687,16 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "In daylight",
+        "hours": {
+          "period": "daylight",
+          "toFinish": false
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 741,
@@ -657,11 +712,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once part 1 is done",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 304,
@@ -684,11 +741,17 @@
         "until": 1,
         "urgent": true,
         "who": "Jason",
-        "time": "Before 4pm, on one game day only · Go as soon as the message comes · Say yes if asked · Check Stuck? before you go",
+        "hours": {
+          "from": null,
+          "to": 960,
+          "toFinish": false
+        },
+        "time": "On one game day only · Go as soon as the message comes · Say yes if asked · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 551,
@@ -711,11 +774,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Go back a few game days later, once you get a message · Go on your own the second time",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 319,
@@ -738,13 +803,19 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "Midnight to 5am",
+        "hours": {
+          "from": 0,
+          "to": 300,
+          "toFinish": false
+        },
+        "time": null,
         "needs": [
           "the Cut-Off Tool"
         ],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 783,
@@ -767,11 +838,13 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Once it's on your map",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 452,
@@ -787,11 +860,13 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "A few game hours after part 1 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": false,
+        "clue": true,
         "spots": [
           {
             "x": 264,
@@ -807,11 +882,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once you get a message, which can take a lot of game time · Go on your own",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": true,
         "spots": [
           {
             "x": 924,
@@ -827,11 +904,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "A few game days after part 3 · Once you've replied to a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": true,
         "spots": [
           {
             "x": 553,
@@ -847,11 +926,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "A few game days after part 4 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": true,
         "spots": [
           {
             "x": 452,
@@ -874,11 +955,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 555,
@@ -901,11 +984,13 @@
         "until": 1,
         "urgent": true,
         "who": "Jason",
+        "hours": null,
         "time": "Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 573,
@@ -921,11 +1006,13 @@
         "until": 1,
         "urgent": true,
         "who": "Jason",
+        "hours": null,
         "time": "A game day after part 1 · Once you get a message · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 593,
@@ -948,11 +1035,17 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "Any time to start, then after 9pm",
+        "hours": {
+          "from": 1260,
+          "to": null,
+          "toFinish": true
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 317,
@@ -975,11 +1068,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "Can be finished in a later chapter",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 611,
@@ -995,11 +1090,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "After the first three from part 1",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 611,
@@ -1015,11 +1112,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "Once all of part 1 is done · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 611,
@@ -1042,11 +1141,13 @@
         "until": 3,
         "urgent": true,
         "who": "Jason",
+        "hours": null,
         "time": "Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 676,
@@ -1062,11 +1163,16 @@
         "until": 3,
         "urgent": true,
         "who": "Jason",
-        "time": "A few game days after part 1 · Once you get a message · Afternoon or evening",
+        "hours": {
+          "period": "later",
+          "toFinish": false
+        },
+        "time": "A few game days after part 1 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 677,
@@ -1082,11 +1188,13 @@
         "until": 3,
         "urgent": true,
         "who": "Jason",
+        "hours": null,
         "time": "Go as soon as the message comes",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 674,
@@ -1102,11 +1210,16 @@
         "until": 3,
         "urgent": true,
         "who": "Jason",
-        "time": "Once part 3 is done · Once you get a message · Afternoon or evening · Check Stuck? before you go",
+        "hours": {
+          "period": "later",
+          "toFinish": false
+        },
+        "time": "Once part 3 is done · Once you get a message · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 677,
@@ -1129,11 +1242,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Go on your own",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 575,
@@ -1149,11 +1264,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "A few game days after part 1 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 575,
@@ -1176,11 +1293,13 @@
         "until": null,
         "urgent": false,
         "who": null,
+        "hours": null,
         "time": "Not there every time",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 581,
@@ -1208,11 +1327,17 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "10pm to 2am · Not there every time",
+        "hours": {
+          "from": 1320,
+          "to": 120,
+          "toFinish": false
+        },
+        "time": "Not there every time",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 869,
@@ -1235,11 +1360,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 718,
@@ -1262,11 +1389,13 @@
         "until": 1,
         "urgent": true,
         "who": null,
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": []
       },
       {
@@ -1276,11 +1405,13 @@
         "until": 1,
         "urgent": false,
         "who": null,
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": []
       }
     ]
@@ -1297,11 +1428,13 @@
         "until": 4,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Only if you get a message · Go as soon as it comes · Before the next story mission",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 682,
@@ -1324,11 +1457,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 673,
@@ -1344,11 +1479,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Later in the chapter, once part 1 is done · Finish within a game day of starting",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 673,
@@ -1364,6 +1501,7 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [
           "$1,000"
@@ -1371,6 +1509,7 @@
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 673,
@@ -1386,11 +1525,13 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "After one from part 3 · Before part 6",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 673,
@@ -1406,6 +1547,7 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Before part 6",
         "needs": [
           "cash"
@@ -1413,6 +1555,7 @@
         "edition": null,
         "unconfirmed": true,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 673,
@@ -1428,11 +1571,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Do parts 4 and 5 first",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 905,
@@ -1448,6 +1593,7 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once part 6 is done",
         "needs": [
           "$10,000"
@@ -1455,6 +1601,7 @@
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 673,
@@ -1477,11 +1624,13 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "Not there every time",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 673,
@@ -1504,11 +1653,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "In stages",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": true,
         "spots": [
           {
             "x": 259,
@@ -1524,11 +1675,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once all of part 1 is done · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": true,
         "spots": [
           {
             "x": 259,
@@ -1551,11 +1704,17 @@
         "until": null,
         "urgent": false,
         "who": null,
-        "time": "After 9pm",
+        "hours": {
+          "from": 1260,
+          "to": null,
+          "toFinish": false
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 888,
@@ -1578,11 +1737,13 @@
         "until": 1,
         "urgent": true,
         "who": "Jason",
+        "hours": null,
         "time": "Go as soon as the message comes · Before the next story mission · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 594,
@@ -1598,6 +1759,7 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
+        "hours": null,
         "time": "Once you get a message",
         "needs": [
           "a boat"
@@ -1605,6 +1767,7 @@
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 549,
@@ -1627,11 +1790,13 @@
         "until": null,
         "urgent": true,
         "who": "Jason",
+        "hours": null,
         "time": "Once you get a message · Best finished in Chapter 4 · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 711,
@@ -1647,11 +1812,17 @@
         "until": null,
         "urgent": true,
         "who": "Jason",
-        "time": "9.30pm to midnight · Half a game day after part 1 · Best finished in Chapter 4",
+        "hours": {
+          "from": 1290,
+          "to": 0,
+          "toFinish": false
+        },
+        "time": "Half a game day after part 1 · Best finished in Chapter 4",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 190,
@@ -1667,11 +1838,17 @@
         "until": null,
         "urgent": true,
         "who": "Jason",
-        "time": "6pm to 8pm · A few game days after part 2 · Once you get a message · Best finished in Chapter 4 · Check Stuck? before you go",
+        "hours": {
+          "from": 1080,
+          "to": 1200,
+          "toFinish": false
+        },
+        "time": "A few game days after part 2 · Once you get a message · Best finished in Chapter 4 · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 538,
@@ -1687,11 +1864,17 @@
         "until": null,
         "urgent": true,
         "who": "Jason",
-        "time": "12.45pm to 2pm · Before or after part 3 · Best finished in Chapter 4",
+        "hours": {
+          "from": 765,
+          "to": 840,
+          "toFinish": false
+        },
+        "time": "Before or after part 3 · Best finished in Chapter 4",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 406,
@@ -1707,11 +1890,17 @@
         "until": null,
         "urgent": true,
         "who": "Jason",
-        "time": "6.15am to 8am · A few game days after parts 3 and 4 · Once you get a message · Best finished in Chapter 4",
+        "hours": {
+          "from": 375,
+          "to": 480,
+          "toFinish": false
+        },
+        "time": "A few game days after parts 3 and 4 · Once you get a message · Best finished in Chapter 4",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 694,
@@ -1734,6 +1923,7 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Not there every time · Check Stuck? before you go",
         "needs": [
           "a boat"
@@ -1741,6 +1931,7 @@
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 578,
@@ -1763,11 +1954,17 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
-        "time": "Any time to start, but 7pm to 6am to finish",
+        "hours": {
+          "from": 1140,
+          "to": 360,
+          "toFinish": true
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 560,
@@ -1790,11 +1987,13 @@
         "until": 4,
         "urgent": true,
         "who": "Lucia",
+        "hours": null,
         "time": "Drive around until you get a message, then go at once · Go on your own",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 555,
@@ -1817,11 +2016,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 657,
@@ -1844,6 +2045,7 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Check Stuck? before you go",
         "needs": [
           "a boat"
@@ -1851,6 +2053,7 @@
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 549,
@@ -1873,11 +2076,17 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "Midnight to 4am",
+        "hours": {
+          "from": 0,
+          "to": 240,
+          "toFinish": false
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 264,
@@ -1900,11 +2109,17 @@
         "until": null,
         "urgent": false,
         "who": null,
-        "time": "After 10pm",
+        "hours": {
+          "from": 1320,
+          "to": null,
+          "toFinish": false
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 665,
@@ -1927,11 +2142,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Go on your own",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 939,
@@ -1947,11 +2164,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "A few game days after part 1 · Once you get a message · With the same character as part 1",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 648,
@@ -1967,11 +2186,13 @@
         "until": null,
         "urgent": false,
         "who": "both",
+        "hours": null,
         "time": "Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 662,
@@ -1987,11 +2208,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 918,
@@ -2007,11 +2230,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once all of part 4 is done · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 718,
@@ -2027,11 +2252,13 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "A game day after part 5 · Once you get a message · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 699,
@@ -2054,11 +2281,13 @@
         "until": null,
         "urgent": false,
         "who": null,
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 735,
@@ -2081,11 +2310,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 344,
@@ -2118,11 +2349,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 246,
@@ -2145,11 +2378,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 446,
@@ -2172,11 +2407,17 @@
         "until": null,
         "urgent": false,
         "who": null,
-        "time": "2am to 4am",
+        "hours": {
+          "from": 120,
+          "to": 240,
+          "toFinish": false
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 591,
@@ -2204,11 +2445,16 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "Any time to start, then at night",
+        "hours": {
+          "period": "night",
+          "toFinish": true
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 670,
@@ -2231,11 +2477,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "In stages",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 591,
@@ -2251,6 +2499,7 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once you get a message, which can take a while",
         "needs": [
           "a boat"
@@ -2258,6 +2507,7 @@
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 466,
@@ -2273,11 +2523,16 @@
         "until": null,
         "urgent": false,
         "who": null,
-        "time": "At night · A few game days after part 2 · Once you get a message",
+        "hours": {
+          "period": "night",
+          "toFinish": false
+        },
+        "time": "A few game days after part 2 · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 503,
@@ -2300,11 +2555,13 @@
         "until": 4,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Not there every time · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 921,
@@ -2327,11 +2584,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once you get a message, after a visit to the Thrillbilly Mud Club",
         "needs": [],
         "edition": "Ultimate Edition",
         "unconfirmed": false,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 259,
@@ -2354,11 +2613,16 @@
         "until": null,
         "urgent": false,
         "who": null,
-        "time": "After dark · In stages",
+        "hours": {
+          "period": "night",
+          "toFinish": false
+        },
+        "time": "In stages",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 518,
@@ -2381,11 +2645,16 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "At night · Not there every time",
+        "hours": {
+          "period": "night",
+          "toFinish": false
+        },
+        "time": "Not there every time",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 322,
@@ -2401,11 +2670,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "A few game days after part 1",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": []
       },
       {
@@ -2415,11 +2686,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once part 2 is done",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 561,
@@ -2442,11 +2715,16 @@
         "until": null,
         "urgent": false,
         "who": null,
-        "time": "Any time to start, then at night",
+        "hours": {
+          "period": "night",
+          "toFinish": true
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 796,
@@ -2462,11 +2740,16 @@
         "until": null,
         "urgent": false,
         "who": null,
-        "time": "Any time to start, then at night",
+        "hours": {
+          "period": "night",
+          "toFinish": true
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 600,
@@ -2487,11 +2770,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once parts 1 and 2 are done · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 387,
@@ -2507,11 +2792,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Once part 3 is done · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 442,
@@ -2534,11 +2821,17 @@
         "until": null,
         "urgent": false,
         "who": "Jason",
-        "time": "After 10pm",
+        "hours": {
+          "from": 1320,
+          "to": null,
+          "toFinish": false
+        },
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 754,
@@ -2561,6 +2854,7 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Check Stuck? before you go",
         "needs": [
           "a boat"
@@ -2568,6 +2862,7 @@
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 568,
@@ -2590,11 +2885,16 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "At certain hours · Not there every time · Check Stuck? before you go",
+        "hours": {
+          "period": "unsure",
+          "toFinish": false
+        },
+        "time": "Not there every time · Check Stuck? before you go",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 547,
@@ -2622,13 +2922,18 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "At night",
+        "hours": {
+          "period": "night",
+          "toFinish": false
+        },
+        "time": null,
         "needs": [
           "a boat or a helicopter"
         ],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 823,
@@ -2644,13 +2949,18 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "At night · Once part 1 is done",
+        "hours": {
+          "period": "night",
+          "toFinish": false
+        },
+        "time": "Once part 1 is done",
         "needs": [
           "a boat"
         ],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 835,
@@ -2673,11 +2983,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 344,
@@ -2693,11 +3005,13 @@
         "until": null,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Once all of part 1 is done · Best finished in Chapter 2 · Don't start it in Chapter 3 without checking Stuck? · Make a manual save first",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 260,
@@ -2720,11 +3034,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": "Not there every time",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 400,
@@ -2747,11 +3063,13 @@
         "until": null,
         "urgent": false,
         "who": "Lucia",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 385,
@@ -2774,11 +3092,17 @@
         "until": null,
         "urgent": false,
         "who": "either",
-        "time": "Noon to 1pm · Go on your own",
+        "hours": {
+          "from": 720,
+          "to": 780,
+          "toFinish": false
+        },
+        "time": "Go on your own",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 923,
@@ -2801,6 +3125,7 @@
         "until": null,
         "urgent": false,
         "who": null,
+        "hours": null,
         "time": null,
         "needs": [
           "a boat"
@@ -2808,6 +3133,7 @@
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 455,
@@ -2830,11 +3156,13 @@
         "until": null,
         "urgent": false,
         "who": "either",
+        "hours": null,
         "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 221,
@@ -2857,11 +3185,16 @@
         "until": 1,
         "urgent": true,
         "who": "Jason",
-        "time": "In the morning · Check Stuck? before you go · Another chance in Chapter 2 if you miss it",
+        "hours": {
+          "period": "morning",
+          "toFinish": false
+        },
+        "time": "Check Stuck? before you go · Another chance in Chapter 2 if you miss it",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 583,
@@ -2884,11 +3217,17 @@
         "until": 2,
         "urgent": true,
         "who": "Lucia",
-        "time": "Check Stuck? as soon as Chapter 2 starts · 3pm to 6pm, maybe on one game day only",
+        "hours": {
+          "from": 900,
+          "to": 1080,
+          "toFinish": false
+        },
+        "time": "Check Stuck? as soon as Chapter 2 starts · Maybe on one game day only",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": true,
         "spots": [
           {
             "x": 276,
@@ -2911,11 +3250,13 @@
         "until": 3,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Check Stuck? as soon as Chapter 3 starts · Once it's on your map · Say yes if asked",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 225,
@@ -2931,11 +3272,13 @@
         "until": 3,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Once part 1 is done · Once you get a message, which can take a while",
         "needs": [],
         "edition": null,
         "unconfirmed": false,
         "stuck": false,
+        "clue": false,
         "spots": [
           {
             "x": 225,
@@ -2958,11 +3301,13 @@
         "until": 3,
         "urgent": true,
         "who": null,
+        "hours": null,
         "time": "Check Stuck? as soon as Chapter 3 starts · Can go early in the chapter · Before entry 66",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 680,
@@ -3005,11 +3350,13 @@
         "until": 4,
         "urgent": true,
         "who": "either",
+        "hours": null,
         "time": "Check Stuck? as soon as Chapter 4 starts · Once you get a message",
         "needs": [],
         "edition": null,
         "unconfirmed": true,
         "stuck": true,
+        "clue": false,
         "spots": [
           {
             "x": 680,

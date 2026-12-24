@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { scramble } from "../../site/lib/scramble.js";
+import { fixtureDraft } from "../fixtures/draft.mjs";
 import { openPage } from "./helpers.mjs";
 
 const TITLE = "Velvet Anchor";
@@ -65,6 +66,64 @@ test("stuck appears only where an open part has steps", async ({ page }) => {
   await expect(entry(page, 3).locator(".tags button")).toHaveText(["Skip", "Map", "Stuck?", "Spoiler"]);
   await expect(entry(page, 1).locator(".tags button")).toHaveText(["Skip", "Map", "Spoiler"]);
 });
+
+const CLUE = "Nobody waved back.";
+const clueDraft = structuredClone(fixtureDraft);
+clueDraft[2].parts[0].clue = CLUE;
+Object.assign(clueDraft[1].parts[1], { clue: "It was heavier than it looked." });
+Object.assign(clueDraft[1].parts[2], { clue: "Two of them were left over." });
+const clue = (page, id) => button(page, `Done it? A clue for entry ${id}`);
+
+test("Done it? shows only the clue, and never loads the spoiler", async ({ page }) => {
+  const requests = hiddenRequests(page);
+  await openPage(page, { draft: clueDraft });
+  expect(await page.content()).not.toContain(CLUE);
+  await clue(page, 3).click();
+  await expect(lines(page, 3)).toHaveText([CLUE]);
+  expect(requests).toEqual(["3-c.txt"]);
+  expect(await page.content()).not.toContain(TITLE);
+  expect(await page.content()).not.toContain(WHAT);
+});
+
+test("Done it? stands before Spoiler, and only where an open part has a clue", async ({ page }) => {
+  await openPage(page, { draft: clueDraft });
+  await expect(entry(page, 3).locator(".tags button")).toHaveText(["Skip", "Map", "Stuck?", "Done it?", "Spoiler"]);
+  await expect(entry(page, 1).locator(".tags button")).toHaveText(["Skip", "Map", "Spoiler"]);
+});
+
+test("clues keep their part numbers, and later parts stay hidden", async ({ page }) => {
+  await openPage(page, { draft: clueDraft });
+  await next(page).click();
+  await clue(page, 2).click();
+  await expect(lines(page, 2)).toHaveText(["Part 2: It was heavier than it looked.", "More parts open later"]);
+  await next(page).click();
+  await clue(page, 2).click();
+  await expect(lines(page, 2)).toHaveText(["Part 2: It was heavier than it looked.", "Part 3: Two of them were left over."]);
+});
+
+for (const width of [360, 320]) {
+  test(`five buttons take two tidy rows on a phone ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await openPage(page, { draft: clueDraft });
+    const boxes = await entry(page, 3).locator(".tags button").evaluateAll((all) =>
+      all.map((b) => ({ x: Math.round(b.getBoundingClientRect().x), y: Math.round(b.getBoundingClientRect().y), height: b.getBoundingClientRect().height })));
+    expect(new Set(boxes.map(({ y }) => y)).size).toBe(2);
+    const [skip, map, , , spoiler] = boxes;
+    expect(skip.y).toBe(map.y);
+    // Not stretched over both rows, which would put its word between them.
+    expect(skip.height).toBe(map.height);
+    // The second row starts under the first button, not under Skip.
+    expect(spoiler.y).toBeGreaterThan(map.y);
+    expect(Math.min(...boxes.filter(({ y }) => y === spoiler.y).map(({ x }) => x))).toBe(map.x);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    // Opened text goes under both rows, in line with the buttons.
+    await clue(page, 3).click();
+    await expect(lines(page, 3)).toHaveText([CLUE]);
+    const text = await entry(page, 3).locator(".clue .tag-text").boundingBox();
+    expect(Math.round(text.x)).toBe(map.x);
+    expect(text.y).toBeGreaterThan((await button(page, "Spoiler: reveal entry 3").boundingBox()).y);
+  });
+}
 
 test("closing removes the text from the page", async ({ page }) => {
   await openPage(page);

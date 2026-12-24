@@ -368,6 +368,8 @@ test("works by keyboard", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Open the map" })).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Set game clock" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("checkbox", { name: "Show how much there is to do (a small hint)" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(box(page, WATER)).toBeFocused();
@@ -402,6 +404,8 @@ test("keyboard focus stays with the chapter switch", async ({ page }) => {
 const HINT = "The list is grouped by area, so the numbers aren't in order. " +
   "Later entries stay hidden until you get there, and grey ones may be gone by now. " +
   "Check Stuck? before you set off: it says what to bring or do first, never what you'll find. " +
+  "Done it? gives a clue that should only make sense once you've played it. " +
+  "If no hours are given, no guide mentions any. " +
   "Unconfirmed means the guides disagree or don't say for sure.";
 
 test("shows the agreed wording", async ({ page }) => {

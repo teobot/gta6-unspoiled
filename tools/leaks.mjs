@@ -1,11 +1,11 @@
-// Finds a title or name in anything a visitor sees without clicking.
+// Finds a title or name in anything a visitor sees without clicking Spoiler.
 // Nothing here may print or put in an error the term it found.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isStarted } from "./started.mjs";
 
-const PART_FIELDS = ["place", "time", "needs", "edition", "steps"];
+const PART_FIELDS = ["place", "time", "needs", "edition", "steps", "clue"];
 
 // Makes two ways of writing the same text compare equal: accent encoding and curly apostrophes.
 const plain = (text) => text.normalize("NFC").replace(/[\u2018\u2019]/g, "'");

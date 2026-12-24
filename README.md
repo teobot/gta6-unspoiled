@@ -41,6 +41,18 @@ When you run it yourself, a phone on the same network can use the computer's net
 
 **Copy my progress** makes a link that adds your ticks and skips wherever you open it. The link starts with the address you copied it from. When the address changes, put the `#p=…` part after the new one, like this: `http://192.168.1.20:4173/#p=…`
 
+## The game clock
+
+Some entries are only there at certain hours. Press **Set game clock** and type the time the game shows. The clock then runs at the game's speed, and each of those entries says whether it's open now or how many real minutes are left until it opens.
+
+The page can't see the game. When you pause it or open its map, press **Pause** here too. After a sleep, press **Change** and tap the time you woke up. The clock stops after three hours, because by then it's too far out to trust.
+
+It counts 6 real seconds to a game minute. Guides agree on that, but only one says it timed it. If yours runs faster or slower, the number is `SECONDS_PER_MINUTE` in `site/lib/hours.js`.
+
+## Have I done this one?
+
+**Done it?** gives a clue that should mean nothing until you've played that entry, and be obvious once you have. It never shows the spoiler. An entry has no such button when no clue managed both.
+
 ## Staying unspoiled
 
 Never open `site/data/h`, `research` or an unpacked draft. To change the list, ask someone else, or an agent, to edit it and to report by entry number only.
@@ -55,7 +67,7 @@ These steps are for whoever edits the list. The draft is full of spoilers.
    node tools/draft.mjs unpack ../unspoiled-draft.json
    ```
 
-2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases. `size` says how much there is to do: `watch`, `moment`, `job` or `mission`. `spots` puts a part on the map: `x` and `y` on the grid in `site/lib/map.js`, and `around` for a circle's radius, or 0 for a dot. Leave it empty if there is no fixed place.
+2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases. `size` says how much there is to do: `watch`, `moment`, `job` or `mission`. `spots` puts a part on the map: `x` and `y` on the grid in `site/lib/map.js`, and `around` for a circle's radius, or 0 for a dot. Leave it empty if there is no fixed place. `hours` says when it is there: `{ "from": 1260, "to": 240, "toFinish": false }` in minutes after midnight, where one end may be `null`, or `{ "period": "night", "toFinish": false }` with a period from `site/lib/hours.js`. `toFinish` means you can start at any time and the hours are for finishing. `clue` is the text behind **Done it?**, or `null`.
 
 3. Pack it, then run the three checks. The page tests need Google Chrome.
 

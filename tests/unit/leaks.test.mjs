@@ -40,6 +40,10 @@ describe("finding leaks", () => {
     const draft = changed((d) => { d[2].parts[0].steps = "Find the Velvet Anchor"; });
     assert.deepEqual(findLeaks(draft, []), ["entry 3, part 1: steps gives away entry 3"]);
   });
+  test("a clue must not contain a title or name", () => {
+    const draft = changed((d) => { d[2].parts[0].clue = "Somebody dropped an anchor."; });
+    assert.deepEqual(findLeaks(draft, []), ["entry 3, part 1: clue gives away entry 3"]);
+  });
   test("every visible field is checked, one report per field and entry", () => {
     const draft = changed((d) => {
       d[1].area = "Zebra Parade side";
@@ -130,7 +134,7 @@ describe("command line", () => {
   };
   beforeEach(() => {
     copy = join(tmp, "project");
-    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/map.js", "site/lib/scramble.js"]) {
+    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/hours.js", "site/lib/map.js", "site/lib/scramble.js"]) {
       mkdirSync(join(copy, file, ".."), { recursive: true });
       copyFileSync(join(project, file), join(copy, file));
     }

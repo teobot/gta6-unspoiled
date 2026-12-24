@@ -2,7 +2,9 @@
 import { countDone, isPast, lastChapter, openParts, SIZES, visibleGroups, whenText } from "./lib/entries.js";
 import { decodeProgress, encodeProgress, isProgressLink, loadProgress, mergeProgress, saveProgress } from "./lib/progress.js";
 import { createTag } from "./lib/reveal.js";
+import { countdown, hoursText } from "./lib/hours.js";
 import { hasSpots } from "./lib/map.js";
+import { createClockView } from "./clock-view.js";
 import { createMapView } from "./map-view.js";
 
 const $ = (id) => document.getElementById(id);
@@ -129,18 +131,45 @@ function drawPart(entry, { part, number }, isFirst) {
 
   const box = make("input", { type: "checkbox", id: `tick-${tick}`, value: tick });
   box.setAttribute("aria-label", `${name}: ${part.place}, done`);
-  box.setAttribute("aria-describedby", `when-${tick}`);
-
   const past = isPast(part, chapter);
   const canBeLost = !past && (part.until !== null || part.urgent);
+  const lines = [
+    ...(part.hours ? [make("p", { className: "hours", id: `hours-${tick}` }, hoursText(part.hours)), countdownLine(tick)] : []),
+    make("p", { className: canBeLost ? "when can-be-lost" : "when", id: `when-${tick}` }, whenText(part, chapter).join(" · ")),
+  ];
+  box.setAttribute("aria-describedby", lines.map(({ id }) => id).join(" "));
+
   return make("div", { className: past ? "part past" : "part" },
     box,
     make("span", { className: "number" }, isFirst ? `#${entry.id}` : ""),
     make("div", { className: "text" },
       make("label", { className: "place", htmlFor: box.id }, part.place),
-      make("p", { className: canBeLost ? "when can-be-lost" : "when", id: `when-${tick}` }, whenText(part, chapter).join(" · ")),
+      ...lines,
     ),
   );
+}
+
+function countdownLine(tick) {
+  const line = make("p", { className: "countdown", id: `countdown-${tick}` });
+  line.dataset.tick = tick;
+  return line;
+}
+
+// Fills in a countdown line, or empties it while there is nothing useful to say.
+function showCountdown(line) {
+  const { tick } = line.dataset;
+  const [id, number] = tick.split(".").map(Number);
+  const part = entries.find((entry) => entry.id === id).parts[number - 1];
+  const minute = clock.minute();
+  const isWanted = minute !== null && !isPast(part, chapter) && !progress.ticks.has(tick) && !progress.skipped.has(id);
+  const { text, isOpen } = (isWanted && countdown(part.hours, minute)) || { text: "", isOpen: false };
+  if (line.textContent !== text) line.textContent = text;
+  line.classList.toggle("open", isOpen);
+}
+
+// The list's lines, and the one in the map's panel.
+function showCountdowns() {
+  for (const line of document.querySelectorAll(".countdown")) showCountdown(line);
 }
 
 function skipButton(entry, isSkipped) {
@@ -174,12 +203,14 @@ function drawListed(entry) {
   const open = openParts(entry, chapter);
   const item = make("li", {}, ...open.map((openPart, index) => drawPart(entry, openPart, index === 0)));
   if (open.length < entry.parts.length) item.append(make("p", { className: "later" }, "More parts open later"));
-  const kinds = open.some(({ part }) => part.stuck) ? ["stuck", "spoiler"] : ["spoiler"];
+  const kinds = [...["stuck", "clue"].filter((kind) => open.some(({ part }) => part[kind])), "spoiler"];
   if (showSizes) item.append(make("p", { className: "size" }, SIZES[entry.size]));
   item.append(make("div", { className: "tags" },
     skipButton(entry, false),
-    ...(hasSpots(entry, chapter) ? [mapButton(entry)] : []),
-    ...kinds.map((kind) => createTag({ entry, kind, chapter })),
+    make("div", { className: "tag-row" },
+      ...(hasSpots(entry, chapter) ? [mapButton(entry)] : []),
+      ...kinds.map((kind) => createTag({ entry, kind, chapter })),
+    ),
   ));
   return item;
 }
@@ -205,6 +236,7 @@ function showTicks() {
   say("count", `${done} of ${total} done`);
   if (!$("link-box").hidden) $("link").value = progressLink();
   mapView.refresh();
+  showCountdowns();
 }
 
 function showChapter() {
@@ -235,9 +267,15 @@ function drawSizeFilter() {
     make("label", {}, make("input", { type: "checkbox", value: size }), ` ${text}`)));
 }
 
+// The game clock
+
+const clock = createClockView({ storage, onChange: () => { if (progress) showCountdowns(); } });
+
 // The map
 
 const mapView = createMapView({
+  countdownLine,
+  showCountdown,
   state: () => ({ entries, chapter, ticks: progress.ticks, skipped: progress.skipped, hiddenSizes: leftOut() }),
   showInList(id, number) {
     const item = $("list").querySelector(`li[data-entry="${id}"]`);
@@ -280,11 +318,13 @@ function start() {
   showSizeControls();
   keepingFocus(() => {
     $("progress").hidden = false;
+    $("tools").hidden = false;
     $("sizes").hidden = false;
     $("backup").hidden = false;
     $("loading").hidden = true;
   });
   showChapter();
+  clock.show();
 }
 
 function goTo(newChapter) {
