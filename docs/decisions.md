@@ -14,7 +14,7 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | "Opens by Chapter 3" marks a careful guess, because no guide states the chapter | A few entries may open earlier than you look |
 | "Unconfirmed" covers guides that disagree and facts that rest on one guide | Nothing |
 | A character shows only when it has to be Jason, Lucia or both | Someone may wonder whether either works |
-| "Check Stuck?" is said once at the top, and on parts where something can be lost for good (also 5, 37, 38 and 55) | Someone who skips the top line may turn up without an item |
+| "Check Stuck?" is said once at the top, and on parts where something can be lost for good (also 3, 5, 37, 38, 55 and 56) | Someone who skips the top line may turn up without an item |
 | One Stuck? or Spoiler button opens every part of that entry you have reached | Being stuck on part 1 also shows the steps for later parts |
 | Opening someone else's progress link adds their ticks and skips, with no undo for the lot | You untick them by hand |
 | The tags that say how much there is to do are estimates, as most guides give no times. Up to about 15 minutes in one go is a Short job, even if the game calls it a mission | A few feel longer or shorter |
@@ -29,7 +29,7 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | Five other things that can be lost for good were first left out, because they are not clearly side missions or encounters. They are now included as 64 to 68 | Nothing |
 | Stuck? holds only a needed action, an item or an exact spot. That still covers 65 of 68 entries | The button stands out less |
 | Where a landmark gives the event away, the page shows the street or area and Stuck? has the landmark | Some spots take longer to find |
-| Time windows stay visible. 48.3, 52.1 and 57.2 say "At night", with the hours in Stuck? | Those entries are easier to guess |
+| Time windows stay visible. 48.3, 52.1 and 57.2 say "At night" and 56 says "At certain hours", with the hours in Stuck? | Those entries are easier to guess |
 | Conditions use one set of neutral phrases | Lines get a little longer |
 | 29.1 has one condition in Stuck? only, because it gave too much away | You may have to come back |
 | Where guides give two places, both are shown | Nothing |
