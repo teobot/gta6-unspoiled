@@ -301,8 +301,10 @@ li + li { border-top: 1px solid var(--line); }
 /* Lets the buttons share one row, with whatever they open underneath. */
 .tag { display: contents; }
 
-/* Outlined when closed and filled when open. Neither may look like a disabled button. */
-.tags .tag > button {
+/* Outlined when closed and filled when open. Neither may look like a disabled button.
+   Narrow sides, so that Map, Stuck? and Spoiler share a row on a phone. */
+.tags :is(.map-button, .tag > button) {
+  padding: 0 0.6rem;
   background: none;
   font-size: 0.95rem;
 }
@@ -313,7 +315,7 @@ li + li { border-top: 1px solid var(--line); }
 }
 
 @media (hover: hover) {
-  .tags .tag > button:hover { border-color: var(--paint); }
+  .tags :is(.map-button, .tag > button):hover { border-color: var(--paint); }
 }
 
 .tag-text {
@@ -387,6 +389,200 @@ input:checked ~ .text > * { color: var(--faded); }
   @keyframes tick { from { transform: scale(0.7); } }
 }
 
+/* The map */
+
+#open-map { margin-top: 0.75rem; }
+
+html:has(#map[open]) { overflow: hidden; }
+
+#map {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--road);
+  color: var(--paint);
+}
+
+#map[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-top {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap);
+  padding: 0.5rem;
+  border-bottom: 3px solid var(--line);
+}
+
+#map-out, #map-in { font-size: 1.75rem; }
+#map-close { margin-left: 0.5rem; }
+
+.map-top button[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--faded);
+  cursor: default;
+}
+
+/* One finger scrolls. Two are left to the page's script, so that the browser does not zoom as well. */
+#map-viewport {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Centred while it is smaller than the viewport, and still reachable when it is bigger. */
+#map-layer {
+  position: relative;
+  flex: none;
+  margin: auto;
+}
+
+#map-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Place names, drawn by the page so that they keep their size at any zoom. They never take a tap. */
+#map-labels {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  overflow-clip-margin: 1rem;
+  pointer-events: none;
+}
+
+.map-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 600 0.75rem/1.2 var(--sign-face);
+  text-shadow: 0 0 3px var(--road), 0 0 3px var(--road);
+  white-space: nowrap;
+}
+
+.map-label.county {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.map-label.district { color: var(--faded); }
+
+.map-label.water {
+  color: #8fadc0;
+  font-style: italic;
+}
+
+.map-label.road {
+  padding: 0 0.3rem;
+  border: 1px solid var(--faded);
+  border-radius: 0.25rem;
+  background: var(--road);
+  color: var(--faded);
+}
+
+.map-circle, .map-dot {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Lets taps through to any dot underneath. */
+.map-circle {
+  aspect-ratio: 1;
+  border: 2px solid var(--yellow);
+  background: rgb(255 207 51 / 0.14);
+  pointer-events: none;
+}
+
+.map-circle.grey {
+  border-color: var(--past);
+  background: rgb(132 144 138 / 0.14);
+}
+
+.map-dot {
+  width: 1.75rem;
+  min-width: 0;
+  height: 1.75rem;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid var(--road);
+  background: var(--dot);
+  color: var(--road);
+  font-size: 0.85rem;
+  --dot: var(--yellow);
+}
+
+.map-dot.grey { --dot: var(--past); }
+.map-dot:active { --dot: var(--paint); }
+
+/* Only the middle is drawn, and the whole size still takes the tap. */
+.far .map-dot {
+  border-color: transparent;
+  background: radial-gradient(circle, var(--dot) 5px, var(--road) 5.5px 7px, transparent 7.5px);
+  color: transparent;
+}
+.map-dot.dimmed, .map-circle.dimmed { opacity: 0.4; }
+.map-dot.dimmed:focus-visible { opacity: 1; }
+
+.map-dot.chosen {
+  z-index: 1;
+  box-shadow: 0 0 0 2px var(--road), 0 0 0 5px var(--paint);
+}
+
+.map-dot:focus-visible { z-index: 2; }
+.map-dot.chosen:focus-visible { outline-offset: 6px; }
+
+/* A fixed height, so that the map does not move when a dot is tapped. */
+#map-panel {
+  height: min(12rem, 40%);
+  flex: none;
+  overflow-y: auto;
+  padding: 0.75rem 1rem;
+  border-top: 3px solid var(--line);
+  background: var(--panel);
+}
+
+#map-panel .place {
+  padding-top: 0;
+  cursor: auto;
+}
+
+/* Stays in sight when the text is too long for the panel. */
+#map-panel button {
+  position: sticky;
+  bottom: 0;
+  margin-top: 0.5rem;
+  background: var(--road);
+}
+
+@media (forced-colors: active) {
+  .map-circle { border-color: CanvasText; }
+  .map-circle.grey { border-color: GrayText; }
+  .map-dot { border-color: ButtonText; }
+  .map-dot.grey { border-color: GrayText; color: GrayText; }
+  .map-dot.chosen {
+    forced-color-adjust: none;
+    border-color: HighlightText;
+    background: Highlight;
+    color: HighlightText;
+    outline: 2px solid Highlight;
+  }
+}
+
 /* Backing up */
 
 #backup {
@@ -444,6 +640,9 @@ footer {
   color: var(--faded);
   font-size: 0.9rem;
 }
+
+footer p + p { margin-top: 0.5rem; }
+footer a { color: inherit; }
 
 /* On a wide screen each area's sign stands beside its entries, with the road between them. */
 @media (min-width: 48rem) {

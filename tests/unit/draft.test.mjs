@@ -80,6 +80,19 @@ describe("rules", () => {
     assertProblem((d) => { d[1].parts[0].until = 1; }, 2);
     assertValid((d) => { d[1].parts[0].until = 2; });
   });
+  test("spots must be whole numbers on the map", () => {
+    const spots = (value) => (d) => { d[0].parts[0].spots = value; };
+    assertProblem((d) => { delete d[0].parts[0].spots; }, 1);
+    assertProblem(spots(null), 1);
+    assertProblem(spots([{ x: 1, y: 1 }]), 1);
+    assertProblem(spots([{ x: 1.5, y: 1, around: 0 }]), 1);
+    assertProblem(spots([{ x: -1, y: 1, around: 0 }]), 1);
+    assertProblem(spots([{ x: 1, y: 99999, around: 0 }]), 1);
+    assertProblem(spots([{ x: 1, y: 1, around: 0, note: "Zebra" }]), 1);
+    assertValid(spots([]));
+    assertValid(spots([{ x: 0, y: 0, around: 0 }, { x: 5, y: 5, around: 40 }]));
+  });
+
   test("mayOpenEarlier is required and true or false", () => {
     assertProblem((d) => { delete d[1].parts[0].mayOpenEarlier; }, 2);
     assertProblem((d) => { d[1].parts[0].mayOpenEarlier = "Zebra"; }, 2);
@@ -157,6 +170,21 @@ describe("packing", () => {
     packDraft([...fixtureDraft].reverse(), tmp);
     assert.deepEqual(unpackDraft(tmp), fixtureDraft);
   });
+  test("spots are visible and survive the round trip", () => {
+    packDraft(fixtureDraft, tmp);
+    const visible = JSON.parse(readFileSync(data("entries.json"), "utf8"));
+    assert.deepEqual(visible[2].parts[0].spots, [{ x: 700, y: 800, around: 60 }]);
+    assert.deepEqual(unpackDraft(tmp).map((e) => e.parts.map((p) => p.spots)), fixtureDraft.map((e) => e.parts.map((p) => p.spots)));
+  });
+
+  test("entries packed without spots unpack with none", () => {
+    packDraft(fixtureDraft, tmp);
+    const visible = JSON.parse(readFileSync(data("entries.json"), "utf8"));
+    for (const { parts } of visible) for (const part of parts) delete part.spots;
+    writeFileSync(data("entries.json"), JSON.stringify(visible));
+    assert.deepEqual(unpackDraft(tmp)[0].parts[0].spots, []);
+  });
+
   test("entries.json holds visible fields only", () => {
     packDraft(fixtureDraft, tmp);
     const raw = readFileSync(data("entries.json"), "utf8");
@@ -248,7 +276,7 @@ describe("command line", () => {
   let copy, draftFile;
   beforeEach(() => {
     copy = join(tmp, "project");
-    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/scramble.js"]) {
+    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/map.js", "site/lib/scramble.js"]) {
       mkdirSync(join(copy, file, ".."), { recursive: true });
       copyFileSync(join(project, file), join(copy, file));
     }

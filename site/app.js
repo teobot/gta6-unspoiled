@@ -2,6 +2,8 @@
 import { countDone, isPast, lastChapter, openParts, SIZES, visibleGroups, whenText } from "./lib/entries.js";
 import { decodeProgress, encodeProgress, isProgressLink, loadProgress, mergeProgress, saveProgress } from "./lib/progress.js";
 import { createTag } from "./lib/reveal.js";
+import { hasSpots } from "./lib/map.js";
+import { createMapView } from "./map-view.js";
 
 const $ = (id) => document.getElementById(id);
 const storage = findStorage();
@@ -162,6 +164,12 @@ function drawEntry(entry) {
   return item;
 }
 
+function mapButton(entry) {
+  const button = make("button", { type: "button", className: "map-button", value: entry.id }, "Map");
+  button.setAttribute("aria-label", `Show entry ${entry.id} on the map`);
+  return button;
+}
+
 function drawListed(entry) {
   const open = openParts(entry, chapter);
   const item = make("li", {}, ...open.map((openPart, index) => drawPart(entry, openPart, index === 0)));
@@ -170,6 +178,7 @@ function drawListed(entry) {
   if (showSizes) item.append(make("p", { className: "size" }, SIZES[entry.size]));
   item.append(make("div", { className: "tags" },
     skipButton(entry, false),
+    ...(hasSpots(entry, chapter) ? [mapButton(entry)] : []),
     ...kinds.map((kind) => createTag({ entry, kind, chapter })),
   ));
   return item;
@@ -195,6 +204,7 @@ function showTicks() {
   const { done, total } = countDone(entries, chapter, progress.ticks, { skipped: progress.skipped, hiddenSizes: leftOut() });
   say("count", `${done} of ${total} done`);
   if (!$("link-box").hidden) $("link").value = progressLink();
+  mapView.refresh();
 }
 
 function showChapter() {
@@ -209,6 +219,7 @@ function showChapter() {
 function showList() {
   const groups = visibleGroups(entries, chapter, leftOut());
   $("list").replaceChildren(...groups.map(drawArea));
+  $("open-map").hidden = !groups.some((group) => group.entries.some((entry) => hasSpots(entry, chapter)));
   if (groups.length === 0) $("list").append(make("p", {}, "Every type is hidden. Tick one above to see entries."));
   showTicks();
 }
@@ -223,6 +234,22 @@ function drawSizeFilter() {
   $("size-filter").append(...Object.entries(SIZES).map(([size, text]) =>
     make("label", {}, make("input", { type: "checkbox", value: size }), ` ${text}`)));
 }
+
+// The map
+
+const mapView = createMapView({
+  state: () => ({ entries, chapter, ticks: progress.ticks, skipped: progress.skipped, hiddenSizes: leftOut() }),
+  showInList(id, number) {
+    const item = $("list").querySelector(`li[data-entry="${id}"]`);
+    item.scrollIntoView({ block: "start" });
+    const target = item.classList.contains("skipped") ? item.querySelector(".skip") : $(`tick-${id}.${number}`);
+    target.focus({ preventScroll: true });
+  },
+  // The button that opened the map may have been redrawn since, after another tab saved.
+  standIn(id) {
+    return $("list").querySelector(`li[data-entry="${id}"] :is(.map-button, .skip)`) ?? $("chapter");
+  },
+});
 
 // Loading
 
@@ -270,6 +297,7 @@ $("back").addEventListener("click", () => goTo(chapter - 1));
 $("next").addEventListener("click", () => goTo(chapter + 1));
 $("retry").addEventListener("click", load);
 $("copy").addEventListener("click", copyLink);
+$("open-map").addEventListener("click", () => mapView.open($("open-map")));
 
 $("list").addEventListener("change", ({ target: box }) => {
   const { value, checked } = box;
@@ -278,6 +306,8 @@ $("list").addEventListener("change", ({ target: box }) => {
 });
 
 $("list").addEventListener("click", ({ target }) => {
+  const map = target.closest(".map-button");
+  if (map) return mapView.open(map, Number(map.value));
   const button = target.closest(".skip");
   if (!button) return;
   const id = Number(button.value);

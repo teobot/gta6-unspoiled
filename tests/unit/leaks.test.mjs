@@ -130,7 +130,7 @@ describe("command line", () => {
   };
   beforeEach(() => {
     copy = join(tmp, "project");
-    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/scramble.js"]) {
+    for (const file of ["package.json", "tools/draft.mjs", "tools/leaks.mjs", "tools/started.mjs", "site/lib/entries.js", "site/lib/map.js", "site/lib/scramble.js"]) {
       mkdirSync(join(copy, file, ".."), { recursive: true });
       copyFileSync(join(project, file), join(copy, file));
     }

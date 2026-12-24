@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSyn
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SIZES } from "../site/lib/entries.js";
+import { MAP } from "../site/lib/map.js";
 import { scramble, unscramble } from "../site/lib/scramble.js";
 import { findLeaks } from "./leaks.mjs";
 import { isStarted } from "./started.mjs";
@@ -13,6 +14,15 @@ const isTextOrNull = (value) => value === null || isText(value);
 const isTextList = (value) => Array.isArray(value) && value.every(isText);
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const isYesNo = (value) => typeof value === "boolean";
+const isWithin = (value, low, high) => Number.isInteger(value) && value >= low && value <= high;
+
+// A dot on the map, or a circle when "around" is more than 0.
+const isSpot = (value) =>
+  isObject(value)
+  && Object.keys(value).sort().join() === "around,x,y"
+  && isWithin(value.x, 0, MAP.width)
+  && isWithin(value.y, 0, MAP.height)
+  && isWithin(value.around, 0, MAP.width / 4);
 
 // Field -> [test, what to say when it fails]
 const ENTRY_FIELDS = {
@@ -37,6 +47,7 @@ const PART_FIELDS = {
   needs: [isTextList, "needs must be a list"],
   edition: [isTextOrNull, "edition must be text or null"],
   unconfirmed: [isYesNo, "unconfirmed must be true or false"],
+  spots: [(v) => Array.isArray(v) && v.every(isSpot), "spots must be a list of { x, y, around } in whole map units"],
   what: [isText, "what is empty"],
   steps: [isTextOrNull, "steps must be text or null"],
   sources: [isTextList, "sources must be a list of web addresses"],
@@ -128,6 +139,7 @@ const visiblePart = (p) => ({
   edition: p.edition,
   unconfirmed: p.unconfirmed,
   stuck: p.steps !== null,
+  spots: p.spots,
 });
 
 // Saved ticks go by part number, so what is listed under a number has to stay under it.
@@ -191,7 +203,9 @@ export function unpackDraft(root) {
       names: research.names,
       pickedBy: research.pickedBy,
       parts: parts.map(({ stuck, ...visible }, i) => ({
-        mayOpenEarlier: false, // Lists packed before this field was added lack it.
+        // Lists packed before these fields were added lack them.
+        mayOpenEarlier: false,
+        spots: [],
         ...visible,
         what: spoiler.parts[i],
         steps: stuck ? steps[i] : null,

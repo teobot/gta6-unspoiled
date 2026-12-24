@@ -22,6 +22,20 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | Which types to list and whether tags show stay on one device. A progress link does not carry them | You set them again |
 | A skipped entry stays as one line in its place, and its tick is kept but not counted | The list stays a little longer |
 
+## The map
+
+| Decision | If it's wrong |
+|---|---|
+| The map is our own simple drawing, built from the positions of known places. It has no game artwork and traces no one's map, so coasts and roads are only roughly right | A dot may look a little off the road |
+| Positions come from open fan data (gtadb.org, and GTAVIMap through gta6help.com), and 70 of the 120 parts were looked up twice. Nobody has checked them in the game | A named place may be about 60 m off, and a few are further out |
+| A circle takes the dot's place where the words are kept vague on purpose, or where the position is only a rough one. Where the words are vague, its middle is not the spot | You search a slightly bigger area |
+| Zoomed out, dots are small and hold no number, so that the map shows | One zoom before you see which is which |
+| 1.2 can happen anywhere and 52.2 has no fixed place, so neither has a dot. 26 has none because its place alone gave it away | You find 26 from Stuck? |
+| 11.2 is a wide circle round the town, because no open source has the exact spot. The game marks it anyway | Nothing |
+| The 19 places of 4.1 all have a dot | The city looks busier until 4.1 is ticked |
+| 34.1, 36.1, 49.1 and 56.1 were reworded, because their words did not match where they are | Nothing |
+| The page doesn't link to the sites its positions come from, because they show spoilers | Someone has to search for them |
+
 ## The list
 
 | Decision | If it's wrong |
@@ -36,6 +50,7 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 | A spoiler says what the thing is, not how it ends | Less detail for anyone who wanted the ending |
 | 58.2 has a visible warning, because doing it early in Chapter 3 has blocked the story for some players | Nothing |
 | The page doesn't mention one site's claim that walking away can stop an encounter appearing | Someone might lose an encounter |
+| 26 says where, who and what to bring in Stuck? only, because every milder wording was still guessed | You open Stuck? to find it |
 | 28's parts run in the order they must be done | Nothing |
 | 39 is unconfirmed, because it rests on one guide | Nothing |
 | The second fact check covered the entries that can be lost for good and those with a disputed place, not the whole list. 34 was marked as one that can be lost later on, so it missed that check | A place or time may be off, most likely on an entry marked Unconfirmed |

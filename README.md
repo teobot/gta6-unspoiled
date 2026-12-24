@@ -25,6 +25,12 @@ Opening `index.html` by double-clicking won't show the list.
 
 To see what might not be worth the trip, tick **Show how much there is to do**. Each entry then says Just watch, Quick moment, Short job or Full mission, and you can leave out a whole type. It is off at first because even that is a small hint.
 
+## The map
+
+**Map** on an entry shows where it is, and **Open the map** shows every entry on your list. Dots hold only the entry's number, and a circle means somewhere inside it. Grey ones are ticked, skipped or may be gone.
+
+The map is a simple drawing made for this page, not the game's own. Its positions, rounded and simplified, come from these fan sites, **which show spoilers**: [gtadb.org](https://github.com/rolux/gtadb.org) and all contributors, and from GTAVIMap through gta6help.com, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Your ticks
 
 Ticks and skips belong to the address you use, so stick to one.
@@ -47,7 +53,7 @@ These steps are for whoever edits the list. The draft is full of spoilers.
    node tools/draft.mjs unpack ../unspoiled-draft.json
    ```
 
-2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases. `size` says how much there is to do: `watch`, `moment`, `job` or `mission`.
+2. Edit that file. Add new parts at the end of their entry, and give a new entry the next free number. Never renumber entries or reorder parts: that moves saved ticks, and packing catches only some cases. `size` says how much there is to do: `watch`, `moment`, `job` or `mission`. `spots` puts a part on the map: `x` and `y` on the grid in `site/lib/map.js`, and `around` for a circle's radius, or 0 for a dot. Leave it empty if there is no fixed place.
 
 3. Pack it, then run the three checks. The page tests need Google Chrome.
 

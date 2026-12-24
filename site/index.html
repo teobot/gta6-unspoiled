@@ -35,6 +35,7 @@
       <p id="count" role="status"></p>
     </div>
     <p id="hint">The list is grouped by area, so the numbers aren't in order. Later entries stay hidden until you get there, and grey ones may be gone by now. Check Stuck? before you set off: it says what to bring or do first, never what you'll find. Unconfirmed means the guides disagree or don't say for sure.</p>
+    <button type="button" id="open-map" hidden>Open the map</button>
     <div id="sizes" hidden>
       <label><input type="checkbox" id="show-sizes"> Show how much there is to do (a small hint)</label>
       <fieldset id="size-filter" hidden>
@@ -57,8 +58,25 @@
     </div>
   </main>
 
+  <dialog id="map" aria-label="Map">
+    <div class="map-top">
+      <button type="button" id="map-out" aria-label="Zoom out">−</button>
+      <button type="button" id="map-in" aria-label="Zoom in">+</button>
+      <button type="button" id="map-close" autofocus>Close</button>
+    </div>
+    <div id="map-viewport">
+      <div id="map-layer">
+        <img src="map.svg" alt="" draggable="false" loading="lazy">
+        <div id="map-labels" aria-hidden="true"></div>
+        <div id="map-spots"></div>
+      </div>
+    </div>
+    <div id="map-panel" aria-live="polite"></div>
+  </dialog>
+
   <footer>
     <p>Unofficial fan page. Not affiliated with Rockstar Games or Take-Two Interactive.</p>
+    <p>Map positions from gtadb.org and all contributors, and GTAVIMap through gta6help.com (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), rounded and simplified.</p>
   </footer>
 </body>
 </html>

@@ -119,7 +119,7 @@ test("the new controls fit a phone", async ({ page }) => {
     expect(height).toBeGreaterThanOrEqual(44);
     expect(width).toBeGreaterThanOrEqual(44);
   }
-  // Skip, Stuck? and Spoiler share one row.
+  // Skip, Map, Stuck? and Spoiler share one row.
   const tops = await entry(page, 3).locator(".tags button").evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
 });

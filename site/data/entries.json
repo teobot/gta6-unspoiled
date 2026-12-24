@@ -15,7 +15,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 655,
+            "y": 510,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Anywhere",
@@ -28,7 +35,8 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": []
       },
       {
         "place": "The marked bench in Belville",
@@ -41,7 +49,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 664,
+            "y": 512,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The marked spot in La Perle, northern Vice City",
@@ -54,7 +69,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 697,
+            "y": 600,
+            "around": 40
+          }
+        ]
       },
       {
         "place": "The next marker in Belville",
@@ -67,7 +89,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 680,
+            "y": 501,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -87,7 +116,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 732,
+            "y": 649,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -107,7 +143,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 549,
+            "y": 161,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The same place as part 1",
@@ -120,7 +163,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 549,
+            "y": 161,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -140,7 +190,104 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 613,
+            "y": 680,
+            "around": 0
+          },
+          {
+            "x": 558,
+            "y": 703,
+            "around": 0
+          },
+          {
+            "x": 622,
+            "y": 707,
+            "around": 0
+          },
+          {
+            "x": 709,
+            "y": 647,
+            "around": 0
+          },
+          {
+            "x": 718,
+            "y": 658,
+            "around": 0
+          },
+          {
+            "x": 722,
+            "y": 662,
+            "around": 0
+          },
+          {
+            "x": 712,
+            "y": 671,
+            "around": 0
+          },
+          {
+            "x": 698,
+            "y": 674,
+            "around": 0
+          },
+          {
+            "x": 736,
+            "y": 579,
+            "around": 0
+          },
+          {
+            "x": 676,
+            "y": 639,
+            "around": 0
+          },
+          {
+            "x": 686,
+            "y": 656,
+            "around": 0
+          },
+          {
+            "x": 688,
+            "y": 739,
+            "around": 0
+          },
+          {
+            "x": 671,
+            "y": 667,
+            "around": 0
+          },
+          {
+            "x": 656,
+            "y": 682,
+            "around": 0
+          },
+          {
+            "x": 684,
+            "y": 683,
+            "around": 0
+          },
+          {
+            "x": 637,
+            "y": 747,
+            "around": 0
+          },
+          {
+            "x": 649,
+            "y": 802,
+            "around": 0
+          },
+          {
+            "x": 654,
+            "y": 850,
+            "around": 0
+          },
+          {
+            "x": 682,
+            "y": 823,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Lennie's Diner, just outside Grayson, Lummox County",
@@ -153,7 +300,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 360,
+            "y": 199,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -173,7 +327,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 568,
+            "y": 931,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -193,7 +354,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 566,
+            "y": 661,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The marked place in Vice Beach",
@@ -206,7 +374,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 798,
+            "y": 567,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "Dalton Island, by ferry from Waxman Island",
@@ -219,7 +394,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 924,
+            "y": 860,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The marked building in Balsero",
@@ -232,7 +414,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 574,
+            "y": 664,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The marked building in Balsero",
@@ -245,7 +434,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 567,
+            "y": 661,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -265,7 +461,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 574,
+            "y": 1220,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -285,7 +488,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 506,
+            "y": 408,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -305,7 +515,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 794,
+            "y": 657,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -325,7 +542,19 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 455,
+            "y": 345,
+            "around": 44
+          },
+          {
+            "x": 323,
+            "y": 469,
+            "around": 56
+          }
+        ]
       }
     ]
   },
@@ -345,7 +574,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 344,
+            "y": 470,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The marked place in Belville, Leonard County",
@@ -358,7 +594,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 669,
+            "y": 524,
+            "around": 106
+          }
+        ]
       },
       {
         "place": "The airstrip just east of the Starlet Motel, Port Gellhorn",
@@ -371,7 +614,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 428,
+            "y": 424,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -391,7 +641,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 741,
+            "y": 753,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Mariana County. Check Stuck? for the place",
@@ -404,7 +661,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 304,
+            "y": 884,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -424,7 +688,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 551,
+            "y": 1239,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -444,7 +715,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 319,
+            "y": 210,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -466,7 +744,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 783,
+            "y": 441,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -486,7 +771,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 452,
+            "y": 369,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The bench at Crossroad Park Minimall, Port Gellhorn",
@@ -499,7 +791,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 264,
+            "y": 439,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Shore Court, just off Koko Boulevard, Ocean Beach, Vice City",
@@ -512,7 +811,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 924,
+            "y": 678,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The marked spot in Ambrosia",
@@ -525,7 +831,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 553,
+            "y": 418,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "Thrillbilly Mud Club, Kelly County",
@@ -538,7 +851,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 452,
+            "y": 369,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -558,7 +878,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 555,
+            "y": 1049,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -578,7 +905,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 573,
+            "y": 1193,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "Across the water from part 1, Key Lento",
@@ -591,7 +925,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 593,
+            "y": 1168,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -611,7 +952,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 317,
+            "y": 196,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -631,7 +979,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 611,
+            "y": 1199,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Island Dreams Boat Charters, Key Lento",
@@ -644,7 +999,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 611,
+            "y": 1199,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Island Dreams Boat Charters, Key Lento",
@@ -657,7 +1019,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 611,
+            "y": 1199,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -677,7 +1046,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 676,
+            "y": 784,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "El Rincon Notorio, Little Cuba",
@@ -690,7 +1066,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 677,
+            "y": 745,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The marked place in Salton",
@@ -703,7 +1086,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 674,
+            "y": 770,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The back door of El Rincon Notorio, Little Cuba",
@@ -716,7 +1106,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 677,
+            "y": 745,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -736,7 +1133,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 575,
+            "y": 315,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The walled property on the north side of Lake Leonida",
@@ -749,7 +1153,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 575,
+            "y": 315,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -769,7 +1180,19 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 581,
+            "y": 1211,
+            "around": 0
+          },
+          {
+            "x": 564,
+            "y": 1236,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -789,7 +1212,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 869,
+            "y": 702,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -809,7 +1239,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 718,
+            "y": 693,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -819,32 +1256,32 @@
     "size": "mission",
     "parts": [
       {
-        "place": "The beach at the Recreation Area, Key Lento",
+        "place": "Check Stuck? for the place",
         "chapter": 1,
         "mayOpenEarlier": false,
         "until": 1,
         "urgent": true,
-        "who": "Jason",
-        "time": "Once you get a message · Check Stuck? before you go",
+        "who": null,
+        "time": null,
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": []
       },
       {
-        "place": "The marked spot off the north coast of Key Lento, near Corsair Key",
+        "place": "Check Stuck? for the place",
         "chapter": 1,
         "mayOpenEarlier": false,
         "until": 1,
         "urgent": false,
-        "who": "Jason",
-        "time": "Check Stuck? before you go",
-        "needs": [
-          "a boat"
-        ],
+        "who": null,
+        "time": null,
+        "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": []
       }
     ]
   },
@@ -864,7 +1301,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 682,
+            "y": 232,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -884,7 +1328,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 673,
+            "y": 740,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
@@ -897,7 +1348,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 673,
+            "y": 740,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
@@ -912,7 +1370,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 673,
+            "y": 740,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
@@ -925,7 +1390,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 673,
+            "y": 740,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
@@ -940,7 +1412,14 @@
         ],
         "edition": null,
         "unconfirmed": true,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 673,
+            "y": 740,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Café Orquídea, Ocean Beach",
@@ -953,7 +1432,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 905,
+            "y": 656,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
@@ -968,7 +1454,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 673,
+            "y": 740,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -988,7 +1481,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 673,
+            "y": 740,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1008,7 +1508,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 259,
+            "y": 486,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Beside part 1, Port Gellhorn",
@@ -1021,7 +1528,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 259,
+            "y": 486,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1041,7 +1555,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 888,
+            "y": 537,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1061,7 +1582,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 594,
+            "y": 1178,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The marked spot in Gambit Bay, west of Key Lento",
@@ -1076,7 +1604,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 549,
+            "y": 1162,
+            "around": 50
+          }
+        ]
       }
     ]
   },
@@ -1096,7 +1631,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 711,
+            "y": 413,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The next marker, Port Gellhorn, Kelly County",
@@ -1109,7 +1651,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 190,
+            "y": 493,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The next marker, south of Hamlet, Vice-Dale County",
@@ -1122,7 +1671,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 538,
+            "y": 1099,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The next marker, Kelly County",
@@ -1135,7 +1691,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 406,
+            "y": 303,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The next marker, Waning Sands",
@@ -1148,7 +1711,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 694,
+            "y": 417,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -1158,7 +1728,7 @@
     "size": "moment",
     "parts": [
       {
-        "place": "The small beach island off the south-eastern tip of the Shoeless Keys, west of Key Lento",
+        "place": "A beach on a small island in the Shoeless Keys, west of Key Lento",
         "chapter": 1,
         "mayOpenEarlier": false,
         "until": null,
@@ -1170,7 +1740,14 @@
         ],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 578,
+            "y": 1132,
+            "around": 75
+          }
+        ]
       }
     ]
   },
@@ -1190,7 +1767,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 560,
+            "y": 1225,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1200,7 +1784,7 @@
     "size": "job",
     "parts": [
       {
-        "place": "The roads around Hamlet",
+        "place": "In and around Hamlet",
         "chapter": 3,
         "mayOpenEarlier": false,
         "until": 4,
@@ -1210,7 +1794,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 555,
+            "y": 992,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -1230,7 +1821,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 657,
+            "y": 186,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1252,7 +1850,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 549,
+            "y": 1162,
+            "around": 50
+          }
+        ]
       }
     ]
   },
@@ -1272,7 +1877,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 264,
+            "y": 401,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1292,7 +1904,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 665,
+            "y": 196,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1312,7 +1931,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 939,
+            "y": 814,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The marked building in La Perle",
@@ -1325,7 +1951,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 648,
+            "y": 650,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "The lobby of Peacock Bay Condominiums, Peacock Bay, southern Vice City",
@@ -1338,7 +1971,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 662,
+            "y": 912,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The marked spot in Ocean Beach",
@@ -1351,7 +1991,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 918,
+            "y": 758,
+            "around": 70
+          }
+        ]
       },
       {
         "place": "Waning Sands, Leonard County",
@@ -1364,7 +2011,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 718,
+            "y": 395,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "Neo Paloma Apartments, Tequesta, at the back by the lift",
@@ -1377,7 +2031,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 699,
+            "y": 812,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1397,7 +2058,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 735,
+            "y": 696,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1417,7 +2085,24 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 344,
+            "y": 470,
+            "around": 0
+          },
+          {
+            "x": 260,
+            "y": 527,
+            "around": 0
+          },
+          {
+            "x": 230,
+            "y": 433,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1437,7 +2122,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 246,
+            "y": 710,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1457,7 +2149,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 446,
+            "y": 159,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1477,7 +2176,19 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 591,
+            "y": 1164,
+            "around": 0
+          },
+          {
+            "x": 570,
+            "y": 1199,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1497,7 +2208,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 670,
+            "y": 1104,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1517,7 +2235,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 591,
+            "y": 1164,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The three markers in Mariana County",
@@ -1532,7 +2257,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 466,
+            "y": 1045,
+            "around": 63
+          }
+        ]
       },
       {
         "place": "The next marker, Mariana County",
@@ -1545,7 +2277,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 503,
+            "y": 1144,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -1555,7 +2294,7 @@
     "size": "moment",
     "parts": [
       {
-        "place": "The front entrance of the Y Hotel, Ocean Beach",
+        "place": "The front entrance of the Y Hotel, Vice Beach",
         "chapter": 4,
         "mayOpenEarlier": false,
         "until": 4,
@@ -1565,7 +2304,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 921,
+            "y": 620,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1585,7 +2331,14 @@
         "needs": [],
         "edition": "Ultimate Edition",
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 259,
+            "y": 453,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1605,7 +2358,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 518,
+            "y": 1115,
+            "around": 44
+          }
+        ]
       }
     ]
   },
@@ -1625,7 +2385,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 322,
+            "y": 448,
+            "around": 56
+          }
+        ]
       },
       {
         "place": "Check Stuck? for the place",
@@ -1638,7 +2405,8 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": []
       },
       {
         "place": "The old building at Southpoint Airfield, south of Hamlet, Vice-Dale County",
@@ -1651,7 +2419,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 561,
+            "y": 1077,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1671,7 +2446,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 796,
+            "y": 886,
+            "around": 35
+          }
+        ]
       },
       {
         "place": "Cargo Road, south of the airport, then under the SW 3rd Avenue bridge, by the river, north-west Southside",
@@ -1684,7 +2466,19 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 600,
+            "y": 850,
+            "around": 56
+          },
+          {
+            "x": 610,
+            "y": 903,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The Globe Oil petrol station, Watson Bay",
@@ -1697,7 +2491,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 387,
+            "y": 1015,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The entrance to Emerald Springs, Kelly County",
@@ -1710,7 +2511,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 442,
+            "y": 551,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1730,7 +2538,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 754,
+            "y": 585,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1752,7 +2567,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 568,
+            "y": 61,
+            "around": 44
+          }
+        ]
       }
     ]
   },
@@ -1762,7 +2584,7 @@
     "size": "moment",
     "parts": [
       {
-        "place": "The roads outside Grayson, north and south of town",
+        "place": "The roads north-east and south of Grayson, Lummox County",
         "chapter": 2,
         "mayOpenEarlier": true,
         "until": null,
@@ -1772,7 +2594,19 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 547,
+            "y": 140,
+            "around": 35
+          },
+          {
+            "x": 331,
+            "y": 301,
+            "around": 63
+          }
+        ]
       }
     ]
   },
@@ -1794,7 +2628,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 823,
+            "y": 243,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "Just offshore, east of part 1",
@@ -1809,7 +2650,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 835,
+            "y": 242,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1829,7 +2677,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 344,
+            "y": 470,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The long building opposite the auto shop on US Route 9, Port Gellhorn",
@@ -1842,7 +2697,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 260,
+            "y": 481,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1862,7 +2724,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 400,
+            "y": 400,
+            "around": 75
+          }
+        ]
       }
     ]
   },
@@ -1882,7 +2751,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 385,
+            "y": 438,
+            "around": 63
+          }
+        ]
       }
     ]
   },
@@ -1902,7 +2778,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 923,
+            "y": 713,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1924,7 +2807,14 @@
         ],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 455,
+            "y": 1071,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1944,7 +2834,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 221,
+            "y": 728,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1964,7 +2861,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 583,
+            "y": 1185,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -1984,7 +2888,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 276,
+            "y": 471,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -2004,7 +2915,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 225,
+            "y": 732,
+            "around": 0
+          }
+        ]
       },
       {
         "place": "The marked place in Capri",
@@ -2017,7 +2935,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": false,
-        "stuck": false
+        "stuck": false,
+        "spots": [
+          {
+            "x": 225,
+            "y": 732,
+            "around": 0
+          }
+        ]
       }
     ]
   },
@@ -2037,7 +2962,34 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 680,
+            "y": 685,
+            "around": 35
+          },
+          {
+            "x": 742,
+            "y": 777,
+            "around": 35
+          },
+          {
+            "x": 744,
+            "y": 757,
+            "around": 35
+          },
+          {
+            "x": 875,
+            "y": 635,
+            "around": 35
+          },
+          {
+            "x": 708,
+            "y": 660,
+            "around": 35
+          }
+        ]
       }
     ]
   },
@@ -2057,7 +3009,14 @@
         "needs": [],
         "edition": null,
         "unconfirmed": true,
-        "stuck": true
+        "stuck": true,
+        "spots": [
+          {
+            "x": 680,
+            "y": 651,
+            "around": 0
+          }
+        ]
       }
     ]
   }

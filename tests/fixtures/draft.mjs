@@ -12,6 +12,7 @@ const part = (place, what, extra = {}) => ({
   needs: [],
   edition: null,
   unconfirmed: false,
+  spots: [],
   what,
   steps: null,
   sources: [...sources],
@@ -28,7 +29,7 @@ export const fixtureDraft = [
     title: "Zebra Parade",
     names: ["Zebra"],
     pickedBy: [],
-    parts: [part("Old water tower", "A short march past the tower.", { until: 1 })],
+    parts: [part("Old water tower", "A short march past the tower.", { until: 1, spots: [{ x: 200, y: 150, around: 0 }] })],
   },
   {
     id: 2,
@@ -39,9 +40,9 @@ export const fixtureDraft = [
     names: ["Teapot"],
     pickedBy: [],
     parts: [
-      part("Corner diner", "Order something to drink.", { chapter: 2, who: "either" }),
+      part("Corner diner", "Order something to drink.", { chapter: 2, who: "either", spots: [{ x: 300, y: 200, around: 0 }] }),
       part("Bus depot", "Carry a parcel across town.", { chapter: 2, who: "either" }),
-      part("Hill road lay-by", "Return what was borrowed.", { chapter: 3, who: "either" }),
+      part("Hill road lay-by", "Return what was borrowed.", { chapter: 3, who: "either", spots: [{ x: 320, y: 260, around: 0 }, { x: 420, y: 260, around: 0 }] }),
     ],
   },
   {
@@ -52,6 +53,6 @@ export const fixtureDraft = [
     title: "Velvet Anchor",
     names: ["Anchor"],
     pickedBy: [...sources],
-    parts: [part("Open water", "Something soft drifts past.", { needs: ["a boat"], steps: "Leave it, swim, wait." })],
+    parts: [part("Open water", "Something soft drifts past.", { needs: ["a boat"], steps: "Leave it, swim, wait.", spots: [{ x: 700, y: 800, around: 60 }] })],
   },
 ];
