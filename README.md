@@ -27,9 +27,11 @@ To see what might not be worth the trip, tick **Show how much there is to do**. 
 
 ## The map
 
-**Map** on an entry shows where it is, and **Open the map** shows every entry on your list. Dots hold only the entry's number, and a circle means somewhere inside it. Grey ones are ticked, skipped or may be gone.
+**Map** on an entry shows only that entry, and **Open the map** shows every entry on your list. Dots hold only the entry's number, and a circle means somewhere inside it. Grey ones are ticked, skipped or may be gone.
 
-The map is a simple drawing made for this page, not the game's own. Its positions, rounded and simplified, come from these fan sites, **which show spoilers**: [gtadb.org](https://github.com/rolux/gtadb.org) and all contributors, and from GTAVIMap through gta6help.com, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The pictures in `site/map` are the night map of [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) by fbritoferreira and contributors, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is a fan redraw of the game's map, not Rockstar's own picture. `all.webp` is cropped and made smaller, and the squares in `1` and `2` are only renamed. The road labels sit where that map has its road signs. That project **shows spoilers**.
+
+The positions, rounded and simplified, come from these fan sites, **which show spoilers** too: [gtadb.org](https://github.com/rolux/gtadb.org) and all contributors, and from GTAVIMap through gta6help.com, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Your ticks
 

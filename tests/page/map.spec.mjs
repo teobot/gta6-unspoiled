@@ -25,8 +25,6 @@ test("an entry's Map button opens the map at its spots", async ({ page }) => {
   await mapButton(page, 3).click();
   await expect(map(page)).toBeVisible();
   await expect(button(page, WATER)).toHaveAttribute("aria-pressed", "true");
-  await expect(button(page, TOWER)).toHaveAttribute("aria-pressed", "false");
-  await expect(button(page, TOWER)).toHaveClass(/dimmed/);
   await expect(panel(page)).toHaveText("#3 Open waterNeeds a boatSomewhere inside the circleShow in the list");
 
   const viewport = await page.locator("#map-viewport").boundingBox();
@@ -41,11 +39,36 @@ test("an entry's Map button opens the map at its spots", async ({ page }) => {
   expect(await widthOf(page.locator("#map-layer"))).toBeGreaterThan(viewport.width);
 });
 
+test("an entry's Map button shows only that entry, and Open the map shows them all", async ({ page }) => {
+  await openPage(page);
+  await next(page).click();
+  await next(page).click();
+  await mapButton(page, 2).click();
+  await expect(dots(page)).toHaveText(["2", "2", "2"]);
+  await expect(page.locator(".map-circle")).toHaveCount(0);
+  // Numbered however far out, as there is no crowd.
+  for (let i = 0; i < 8; i++) await button(page, "Zoom out").click({ force: true });
+  expect(await button(page, DINER).evaluate((dot) => getComputedStyle(dot).color)).not.toBe("rgba(0, 0, 0, 0)");
+
+  // The marked dot is the one in the panel.
+  await expect(page.locator(".map-dot.chosen")).toHaveCount(1);
+  await expect(button(page, DINER)).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".map-dot:not(.chosen)").last().click({ force: true });
+  await expect(button(page, DINER)).toHaveAttribute("aria-pressed", "false");
+  await expect(panel(page)).toContainText("Hill road lay-by");
+  await expect(dots(page)).toHaveCount(3);
+  await button(page, "Close").click();
+
+  await openMap(page).click();
+  await expect(dots(page)).toHaveText(["1", "2", "2", "2", "3"]);
+  await expect(page.locator(".map-dot.chosen")).toHaveCount(0);
+});
+
 test("the whole map opens with nothing chosen, and tapping a dot fills the panel", async ({ page }) => {
   await openPage(page);
   await openMap(page).click();
   await expect(panel(page)).toHaveText(INTRO);
-  await expect(page.locator(".map-dot.chosen, .map-dot.dimmed")).toHaveCount(0);
+  await expect(page.locator(".map-dot.chosen")).toHaveCount(0);
   await expect(dots(page)).toHaveText(["1", "3"]);
   const viewport = await page.locator("#map-viewport").boundingBox();
   expect(await widthOf(page.locator("#map-layer"))).toBeLessThanOrEqual(viewport.width);
@@ -148,6 +171,41 @@ for (const [way, close] of [
   });
 }
 
+test.describe("on a sharp screen", () => {
+  test.use({ deviceScaleFactor: 3 });
+
+  test("sharper pictures load only once zoomed in, and only the ones in sight", async ({ page }) => {
+    const asked = [];
+    page.on("request", (request) => {
+      const [, path] = new URL(request.url()).pathname.split("/map/");
+      if (path) asked.push(path);
+    });
+    await openPage(page);
+    expect(asked).toEqual([]);
+    await openMap(page).click();
+    await expect.poll(() => page.locator("#map-picture > img").evaluate((image) => image.naturalWidth)).toBe(1600);
+    await expect.poll(() => asked).toContain("all.webp");
+    expect(asked).toEqual(["all.webp"]);
+
+    for (let i = 0; i < 6; i++) await button(page, "Zoom in").click({ force: true });
+    const sharpest = page.locator('#map-picture img[src^="map/2/"]');
+    await expect.poll(() => sharpest.evaluateAll((all) => all.filter((image) => image.naturalWidth === 1024).length)).toBeGreaterThan(0);
+    // There are 70.
+    expect(asked.filter((path) => path.startsWith("2/")).length).toBeLessThan(40);
+
+    // A square lies over the same ground in the picture of everything.
+    const { src, x, y } = await sharpest.first().evaluate((image) => {
+      const frame = document.getElementById("map-picture").getBoundingClientRect();
+      const square = image.getBoundingClientRect();
+      const unit = frame.width / 1000;
+      return { src: image.getAttribute("src"), x: (square.left - frame.left) / unit, y: (square.top - frame.top) / unit - 21 };
+    });
+    const [row, column] = src.match(/\d+/g).slice(1).map(Number);
+    expect(x).toBeCloseTo((column * 2048 - 16384 + 9700) / 12.6, 0);
+    expect(y).toBeCloseTo((row * 2048 - 16384 + 9400) / 12.6, 0);
+  });
+});
+
 test("numbers show once zoomed in", async ({ page }) => {
   await openPage(page);
   await openMap(page).click();
@@ -182,13 +240,17 @@ test("zoom buttons and the wheel change the map's size, not the dots'", async ({
 
   // The point under the cursor stays there. Not one near an edge, which the map cannot scroll past.
   const before = await button(page, WATER).boundingBox();
-  // Whole pixels, as a wheel event drops any fraction and zooming would multiply the difference.
-  const at = { x: Math.round(before.x + before.width / 2), y: Math.round(before.y + before.height / 2) };
+  // Whole pixels, as a wheel event drops any fraction. Zooming multiplies the difference.
+  const middle = ({ x, y, width, height }) => ({ x: x + width / 2, y: y + height / 2 });
+  const at = { x: Math.round(middle(before).x), y: Math.round(middle(before).y) };
   await page.locator("#map-viewport").dispatchEvent("wheel", { deltaY: -900, clientX: at.x, clientY: at.y });
-  expect((await widthOf(layer)) / fitted).toBeGreaterThan(3);
+  const times = (await widthOf(layer)) / fitted;
+  expect(times).toBeGreaterThan(3);
   const after = await button(page, WATER).boundingBox();
-  expect(Math.abs(after.x + after.width / 2 - at.x)).toBeLessThan(3);
-  expect(Math.abs(after.y + after.height / 2 - at.y)).toBeLessThan(3);
+  for (const axis of ["x", "y"]) {
+    const expected = at[axis] + (middle(before)[axis] - at[axis]) * times;
+    expect(Math.abs(middle(after)[axis] - expected)).toBeLessThan(1.5);
+  }
 });
 
 test("place names show from their zoom, under the dots and out of the way", async ({ page }) => {
@@ -229,7 +291,11 @@ test("place names show from their zoom, under the dots and out of the way", asyn
 test("dragging with the mouse pans, and is not a tap on a dot", async ({ page, isMobile }) => {
   test.skip(isMobile, "Touch screens scroll the viewport by themselves");
   await openPage(page);
-  await mapButton(page, 3).click();
+  await openMap(page).click();
+  const start = await button(page, WATER).boundingBox();
+  await page.locator("#map-viewport").dispatchEvent("wheel", {
+    deltaY: -900, clientX: Math.round(start.x + start.width / 2), clientY: Math.round(start.y + start.height / 2),
+  });
   const before = await button(page, WATER).boundingBox();
   const x = before.x + before.width / 2;
   const y = before.y + before.height / 2;
@@ -241,8 +307,8 @@ test("dragging with the mouse pans, and is not a tap on a dot", async ({ page, i
   const after = await button(page, WATER).boundingBox();
   expect(after.x - before.x).toBeCloseTo(80, 0);
   expect(after.y - before.y).toBeCloseTo(50, 0);
-  // Still the whole entry's look: the tap would have ended it.
-  await expect(button(page, TOWER)).toHaveClass(/dimmed/);
+  // A tap would have filled the panel.
+  await expect(panel(page)).toHaveText(INTRO);
 });
 
 test("two fingers zoom the map", async ({ page, isMobile }) => {

@@ -1,7 +1,7 @@
 // The full-screen map: draws the dots, zooms and pans, and fills the panel under them.
 import { whenText } from "./lib/entries.js";
 import { LABELS } from "./lib/labels.js";
-import { MAP, mapSpots } from "./lib/map.js";
+import { FRAME, LEVELS, mapSpots, squares } from "./lib/map.js";
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 8;
@@ -21,6 +21,8 @@ function make(tag, properties, ...children) {
 }
 
 const percent = (value, of) => `${(value / of) * 100}%`;
+// Where a point of the grid falls on the picture, as fractions of its width and height.
+const onPicture = ({ x, y }) => ({ x: (x - FRAME.left) / FRAME.width, y: (y - FRAME.top) / FRAME.height });
 const clamp = (zoom, max = MAX_ZOOM) => Math.min(Math.max(zoom, MIN_ZOOM), max);
 const keyOf = ({ entry, part, number, spot }) => `${entry.id}.${number}.${part.spots.indexOf(spot)}`;
 
@@ -33,32 +35,57 @@ export function createMapView({ state, showInList, standIn }) {
   let spots = [];
   let zoom = 1;
   let shownKey = null; // The spot in the panel.
-  let wholeEntry = null; // Opened from this entry, so all its dots are chosen and the rest dimmed.
   let opener = null;
-  let openedFor = null;
+  let openedFor = null; // The one entry on the map, or null for all of them.
   let afterClose = null;
   let isGoingBack = false;
 
   // Drawing
 
-  function place(element, { spot, isGrey }) {
-    element.style.left = percent(spot.x, MAP.width);
-    element.style.top = percent(spot.y, MAP.height);
-    element.classList.toggle("grey", isGrey);
+  function place(element, point) {
+    const { x, y } = onPicture(point);
+    element.style.left = percent(x, 1);
+    element.style.top = percent(y, 1);
     return element;
   }
 
+  // Loads a square's picture when it is about to come into sight. The browser's own lazy loading starts
+  // so far ahead that it fetches nearly all of them.
+  const loader = new IntersectionObserver((seen) => {
+    for (const { isIntersecting, target } of seen) {
+      if (!isIntersecting) continue;
+      loader.unobserve(target);
+      target.append(make("img", { src: target.dataset.src, alt: "", draggable: false }));
+    }
+  }, { root: viewport, rootMargin: "25%" });
+
+  // The squares go over the picture of everything, which shows until they have loaded.
+  const levels = LEVELS.map((level) => {
+    const all = squares(level).map(({ src, x, y, across }) => {
+      const square = place(make("div", { className: "map-square" }), { x, y });
+      square.style.width = percent(across, FRAME.width);
+      square.style.height = percent(across, FRAME.height);
+      square.dataset.src = src;
+      loader.observe(square);
+      return square;
+    });
+    return { from: level.from, layer: make("div", { hidden: true }, ...all) };
+  });
+  $("map-picture").append(...levels.map(({ layer }) => layer));
+
   function drawCircle(found) {
-    const circle = place(make("div", { className: "map-circle" }), found);
-    circle.style.width = percent(2 * found.spot.around, MAP.width);
+    const circle = place(make("div", { className: "map-circle" }), found.spot);
+    circle.classList.toggle("grey", found.isGrey);
+    circle.style.width = percent(2 * found.spot.around, FRAME.width);
     circle.dataset.key = keyOf(found);
     circle.dataset.entry = found.entry.id;
     return circle;
   }
 
   function drawDot(found) {
-    const { entry, part, number } = found;
-    const dot = place(make("button", { type: "button", className: "map-dot" }, String(entry.id)), found);
+    const { entry, part, number, spot, isGrey } = found;
+    const dot = place(make("button", { type: "button", className: "map-dot" }, String(entry.id)), spot);
+    dot.classList.toggle("grey", isGrey);
     const name = entry.parts.length > 1 ? `Entry ${entry.id}, part ${number}` : `Entry ${entry.id}`;
     dot.setAttribute("aria-label", `${name}: ${part.place}`);
     dot.dataset.key = keyOf(found);
@@ -67,16 +94,14 @@ export function createMapView({ state, showInList, standIn }) {
   }
 
   const labels = LABELS.map(({ text, x, y, kind, from, to = Infinity }) => {
-    const label = make("span", { className: `map-label ${kind}` }, text);
-    label.style.left = percent(x, MAP.width);
-    label.style.top = percent(y, MAP.height);
+    const label = place(make("span", { className: `map-label ${kind}` }, text), { x, y });
     return { label, from, to };
   });
   $("map-labels").replaceChildren(...labels.map(({ label }) => label));
 
   function draw() {
     const { entries, chapter, ...progress } = state();
-    spots = mapSpots(entries, chapter, progress);
+    spots = mapSpots(entries, chapter, progress).filter(({ entry }) => openedFor === null || entry.id === openedFor);
     // Every circle goes under every dot.
     $("map-spots").replaceChildren(...spots.filter(({ spot }) => spot.around > 0).map(drawCircle), ...spots.map(drawDot));
     mark();
@@ -84,10 +109,8 @@ export function createMapView({ state, showInList, standIn }) {
 
   function mark() {
     for (const element of $("map-spots").children) {
-      const isWhole = Number(element.dataset.entry) === wholeEntry;
-      const isChosen = wholeEntry === null ? element.dataset.key === shownKey : isWhole;
+      const isChosen = element.dataset.key === shownKey;
       element.classList.toggle("chosen", isChosen);
-      element.classList.toggle("dimmed", wholeEntry !== null && !isWhole);
       if (element.matches("button")) element.setAttribute("aria-pressed", String(isChosen));
     }
     fillPanel();
@@ -120,15 +143,16 @@ export function createMapView({ state, showInList, standIn }) {
   function fittedWidth() {
     const { width, height } = viewport.getBoundingClientRect();
     const padding = 2 * parseFloat(getComputedStyle(viewport).paddingTop);
-    return Math.min(width - padding, ((height - padding) * MAP.width) / MAP.height);
+    return Math.min(width - padding, ((height - padding) * FRAME.width) / FRAME.height);
   }
 
   function size(newZoom) {
     zoom = newZoom;
     const width = fittedWidth() * zoom;
     layer.style.width = `${width}px`;
-    layer.style.height = `${(width * MAP.height) / MAP.width}px`;
-    layer.classList.toggle("far", zoom < NUMBERS_ZOOM);
+    layer.style.height = `${(width * FRAME.height) / FRAME.width}px`;
+    for (const { from, layer: pictures } of levels) pictures.hidden = width * devicePixelRatio < from;
+    layer.classList.toggle("far", openedFor === null && zoom < NUMBERS_ZOOM);
     for (const { label, from, to } of labels) label.hidden = zoom < from || zoom >= to;
     $("map-out").setAttribute("aria-disabled", String(zoom <= MIN_ZOOM));
     $("map-in").setAttribute("aria-disabled", String(zoom >= MAX_ZOOM));
@@ -167,9 +191,9 @@ export function createMapView({ state, showInList, standIn }) {
     const [west, east] = edges("x");
     const [north, south] = edges("y");
     const { width, height } = viewport.getBoundingClientRect();
-    const scale = fittedWidth() / MAP.width;
+    const scale = fittedWidth() / FRAME.width;
     size(clamp(Math.min((width - 2 * ROOM) / ((east - west) * scale), (height - 2 * ROOM) / ((south - north) * scale)), ENTRY_ZOOM));
-    bring({ x: (west + east) / 2 / MAP.width, y: (north + south) / 2 / MAP.height }, middle());
+    bring(onPicture({ x: (west + east) / 2, y: (north + south) / 2 }), middle());
   }
 
   // Opening and closing
@@ -183,15 +207,15 @@ export function createMapView({ state, showInList, standIn }) {
   function open(button, id = null) {
     opener = button;
     openedFor = id;
-    wholeEntry = id;
     shownKey = null;
     draw();
-    const own = spots.filter(({ entry }) => entry.id === id).sort((a, b) => a.number - b.number);
-    if (own.length > 0) shownKey = keyOf(own[0]);
-    mark();
+    if (id !== null) {
+      shownKey = keyOf([...spots].sort((a, b) => a.number - b.number)[0]);
+      mark();
+    }
     dialog.showModal();
-    if (own.length > 0) {
-      fit(own);
+    if (id !== null) {
+      fit(spots);
     } else {
       size(1);
       viewport.scrollTo(0, 0);
@@ -231,8 +255,6 @@ export function createMapView({ state, showInList, standIn }) {
     const dot = target.closest(".map-dot");
     if (!dot) return;
     shownKey = dot.dataset.key;
-    // A dot of another entry ends the look at the one the map was opened for.
-    if (Number(dot.dataset.entry) !== wholeEntry) wholeEntry = null;
     mark();
   });
 
