@@ -28,7 +28,7 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 |---|---|
 | The map is Open GTA 6 Map's night map, a fan redraw traced from Rockstar's printed map and shared under CC BY 4.0. Rockstar's own picture is not licensed for this, so it is not here | Rockstar could still object to a traced map, and the pictures in `site/map` would have to go |
 | Night rather than day, because the dots stand out on it and country roads show | Change the pictures and the sea colour in `style.css` |
-| The map holds its own copy of the pictures, about 3.6 MB, and loads only the ones in sight | They don't follow later fixes to that map |
+| The map holds its own copy of the pictures, about 10 MB, and loads only the ones in sight | They don't follow later fixes to that map |
 | **Map** on an entry shows only that entry | You open the whole map to see what is near it |
 | Positions come from open fan data (gtadb.org, and GTAVIMap through gta6help.com), and 70 of the 120 parts were looked up twice. Nobody has checked them in the game | A named place may be about 60 m off, and a few are further out |
 | A circle takes the dot's place where the words are kept vague on purpose, or where the position is only a rough one. Where the words are vague, its middle is not the spot | You search a slightly bigger area |

@@ -13,6 +13,7 @@ export const FRAME = { left: 0, top: -21, width: 1000, height: 1450 };
 export const LEVELS = [
   { name: 1, rows: [1, 6], columns: [1, 4], from: 1900 },
   { name: 2, rows: [3, 12], columns: [3, 9], from: 3800 },
+  { name: 3, rows: [6, 24], columns: [6, 18], from: 7600 },
 ];
 
 // Where each of a level's squares goes on the grid.

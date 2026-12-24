@@ -193,6 +193,12 @@ test.describe("on a sharp screen", () => {
     // There are 70.
     expect(asked.filter((path) => path.startsWith("2/")).length).toBeLessThan(40);
 
+    // The sharpest wait for the closest zooms. There are 247.
+    const closest = () => asked.filter((path) => path.startsWith("3/")).length;
+    for (let i = 0; i < 2; i++) await button(page, "Zoom in").click({ force: true });
+    await expect.poll(closest).toBeGreaterThan(0);
+    expect(closest()).toBeLessThan(80);
+
     // A square lies over the same ground in the picture of everything.
     const { src, x, y } = await sharpest.first().evaluate((image) => {
       const frame = document.getElementById("map-picture").getBoundingClientRect();
@@ -234,7 +240,7 @@ test("zoom buttons and the wheel change the map's size, not the dots'", async ({
   expect(await widthOf(button(page, TOWER))).toBeCloseTo(dot, 1);
 
   for (let i = 0; i < 8; i++) await button(page, "Zoom in").click({ force: true });
-  expect((await widthOf(layer)) / fitted).toBeCloseTo(8, 2);
+  expect((await widthOf(layer)) / fitted).toBeCloseTo(24, 2);
   for (let i = 0; i < 8; i++) await button(page, "Zoom out").click({ force: true });
   expect((await widthOf(layer)) / fitted).toBeCloseTo(1, 2);
 
@@ -251,6 +257,32 @@ test("zoom buttons and the wheel change the map's size, not the dots'", async ({
     const expected = at[axis] + (middle(before)[axis] - at[axis]) * times;
     expect(Math.abs(middle(after)[axis] - expected)).toBeLessThan(1.5);
   }
+});
+
+test("the zoom buttons keep the chosen dot where it is, if it is in sight", async ({ page }) => {
+  await openPage(page);
+  await mapButton(page, 3).click();
+  const middle = async () => {
+    const { x, y, width, height } = await button(page, WATER).boundingBox();
+    return { x: x + width / 2, y: y + height / 2 };
+  };
+  const before = await middle();
+  for (let i = 0; i < 4; i++) await button(page, "Zoom in").click({ force: true });
+  const after = await middle();
+  expect(Math.abs(after.x - before.x)).toBeLessThan(5);
+  expect(Math.abs(after.y - before.y)).toBeLessThan(5);
+
+  // Moved out of sight, it no longer holds the map: the middle does.
+  const viewport = page.locator("#map-viewport");
+  await viewport.evaluate((element) => element.scrollTo(element.scrollWidth * 0.3, element.scrollHeight * 0.3));
+  const centre = () => viewport.evaluate((element) => {
+    const layer = document.getElementById("map-layer").getBoundingClientRect();
+    const { left, width } = element.getBoundingClientRect();
+    return (left + width / 2 - layer.left) / layer.width;
+  });
+  const start = await centre();
+  await button(page, "Zoom out").click();
+  expect(Math.abs((await centre()) - start)).toBeLessThan(0.002);
 });
 
 test("place names show from their zoom, under the dots and out of the way", async ({ page }) => {

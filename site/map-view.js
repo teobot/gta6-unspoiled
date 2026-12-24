@@ -4,7 +4,7 @@ import { LABELS } from "./lib/labels.js";
 import { FRAME, LEVELS, mapSpots, squares } from "./lib/map.js";
 
 const MIN_ZOOM = 1;
-const MAX_ZOOM = 8;
+const MAX_ZOOM = 24;
 const ENTRY_ZOOM = 5; // Closer than this, one spot shows too little around it.
 const NUMBERS_ZOOM = 2; // Further out, numbers would hide the map and each other.
 const STEP = 1.5;
@@ -181,6 +181,16 @@ export function createMapView({ state, showInList, standIn }) {
     bring(point, to);
   }
 
+  // The chosen dot, if it is in sight, or else the middle. So the buttons never lose the dot being looked at.
+  function anchor() {
+    const dot = $("map-spots").querySelector(".map-dot.chosen")?.getBoundingClientRect();
+    if (!dot) return middle();
+    const x = dot.left + dot.width / 2;
+    const y = dot.top + dot.height / 2;
+    const { left, right, top, bottom } = viewport.getBoundingClientRect();
+    return x > left && x < right && y > top && y < bottom ? { x, y } : middle();
+  }
+
   // Zooms in on all of an entry's spots, circles and all.
   function fit(found) {
     size(1);
@@ -248,8 +258,8 @@ export function createMapView({ state, showInList, standIn }) {
   // Controls
 
   $("map-close").addEventListener("click", () => dialog.close());
-  $("map-in").addEventListener("click", () => zoomTo(zoom * STEP));
-  $("map-out").addEventListener("click", () => zoomTo(zoom / STEP));
+  $("map-in").addEventListener("click", () => zoomTo(zoom * STEP, anchor()));
+  $("map-out").addEventListener("click", () => zoomTo(zoom / STEP, anchor()));
 
   $("map-spots").addEventListener("click", ({ target }) => {
     const dot = target.closest(".map-dot");
