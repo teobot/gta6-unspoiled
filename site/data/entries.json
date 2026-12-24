@@ -1884,5 +1884,113 @@
         "stuck": true
       }
     ]
+  },
+  {
+    "id": 64,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "Jason's house, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": true,
+        "who": "Jason",
+        "time": "In the morning · Check Stuck? before you go · Another chance in Chapter 2 if you miss it",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "Port Gellhorn. Check Stuck? for the place",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": 2,
+        "urgent": true,
+        "who": "Lucia",
+        "time": "Check Stuck? as soon as Chapter 2 starts · 3pm to 6pm, maybe on one game day only",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "area": "Mariana County",
+    "parts": [
+      {
+        "place": "The marked place in Capri",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 3,
+        "urgent": true,
+        "who": "either",
+        "time": "Check Stuck? as soon as Chapter 3 starts · Once it's on your map · Say yes if asked",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The marked place in Capri",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 3,
+        "urgent": true,
+        "who": "either",
+        "time": "Once part 1 is done · Once you get a message, which can take a while",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "Your phone, then five places around Vice City",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 3,
+        "urgent": true,
+        "who": null,
+        "time": "Check Stuck? as soon as Chapter 3 starts · Can go early in the chapter · Before entry 66",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The yard behind the Pay 'n' Spray, La Perle, northern Vice City",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": 4,
+        "urgent": true,
+        "who": "either",
+        "time": "Once you get a message · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
   }
 ]

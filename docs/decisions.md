@@ -21,8 +21,8 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 
 | Decision | If it's wrong |
 |---|---|
-| Five other things that can be lost for good were left out, because they are neither side missions nor encounters | They are easy to add |
-| Stuck? holds only a needed action, an item or an exact spot. That still covers 60 of 63 entries | The button stands out less |
+| Five other things that can be lost for good were first left out, because they are not clearly side missions or encounters. They are now included as 64 to 68 | Nothing |
+| Stuck? holds only a needed action, an item or an exact spot. That still covers 65 of 68 entries | The button stands out less |
 | Where a landmark gives the event away, the page shows the street or area and Stuck? has the landmark | Some spots take longer to find |
 | Time windows stay visible. 48.3, 52.1 and 57.2 say "At night", with the hours in Stuck? | Those entries are easier to guess |
 | Conditions use one set of neutral phrases | Lines get a little longer |
@@ -56,7 +56,7 @@ Spoiler-free. Each line is a choice made without asking, and what it costs if it
 - Packing refuses a new last part whose description matches an earlier part of the same entry. Reword it.
 - Packing can miss a swap of two reworded parts or two entry numbers. The README says never to do that.
 - `package.json` allows newer minor versions of the two development tools. The lockfile pins them.
-- Three-digit numbers may wrap in some fonts. The list stops at 63.
+- Three-digit numbers may wrap in some fonts. The list stops at 68.
 - At 200% text on a small phone, the header word breaks and the text column is narrow.
 - "Try again" takes keyboard focus before Spoiler, although it is drawn below it.
 - The Stuck? text has no heading when both buttons are open.
