@@ -1,0 +1,1888 @@
+[
+  {
+    "id": 1,
+    "area": "Leonard County",
+    "parts": [
+      {
+        "place": "The marked house on Grace Avenue, Belville",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Lucia",
+        "time": "In stages · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "Anywhere",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Lucia",
+        "time": "Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The marked bench in Belville",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Lucia",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The marked spot in La Perle, northern Vice City",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Lucia",
+        "time": "A few game days after part 3 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The next marker in Belville",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Lucia",
+        "time": "Once part 4 is done · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "Mirimar Drive, Crosstown, opposite your Chapter 3 home",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "9pm to 4am · Not there every time · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "The marked place near Mount Kalaga, north-east of Grayson",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Once you get a message · Go on your own",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The same place as part 1, near Mount Kalaga",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Once part 1 is done · In stages",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "Marked areas across Vice City and Vice-Dale County",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Once the areas are on your map",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "Lennie's Diner, just outside Grayson, Lummox County",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "After about 15 areas from part 1 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "area": "Vice-Dale County",
+    "parts": [
+      {
+        "place": "The top of the tall red mast north of Hamlet",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "Check Stuck? before you go · The follow-up can be lost for good",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The marked building in Balsero",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The marked place in Vice Beach",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "After about five from part 1 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "Dalton Island, by ferry from Waxman Island",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "A game day after the rest of part 1 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The marked building in Balsero",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once parts 1 to 3 are done",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The marked building in Balsero",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once part 4 is done · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The yard behind Three Sheets Liquor, Sunbelt Highway, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Between starting and finishing entry 18, part 1 · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The roped-off park beside Biff's Gun Supply, north-west Ambrosia",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "both",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The lobby of Heathcliff Heights, central Vice City",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": 4,
+        "urgent": true,
+        "who": "either",
+        "time": "Check Stuck? as soon as Chapter 4 starts · Once you get a message · Go on your own",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The roads just north of the Thrillbilly Mud Club, or west of the Starlet Motel, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "Not there every time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The wall outside reception at the Starlet Motel, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "Make a manual save first · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The marked place in Belville, Leonard County",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "A game day after part 1 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The airstrip just east of the Starlet Motel, Port Gellhorn",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once you get a message, which can take weeks of game time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The Friends of Freedom memorial, Catalan Boulevard, eastern Downtown",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "In daylight",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "Mariana County. Check Stuck? for the place",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once part 1 is done",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "Key Lento Community Center",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Before 4pm, on one game day only · Go as soon as the message comes · Say yes if asked · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "The car park on the main road through Grayson",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Go back a few game days later, once you get a message · Go on your own the second time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "area": "Leonard County",
+    "parts": [
+      {
+        "place": "The Lake Bonner housing estate, southern Waning Sands",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Midnight to 5am",
+        "needs": [
+          "the Cut-Off Tool"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "Thrillbilly Mud Club, Kelly County",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "Once it's on your map",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The bench at Crossroad Park Minimall, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "A few game hours after part 1 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": false
+      },
+      {
+        "place": "Shore Court, just off Koko Boulevard, Ocean Beach, Vice City",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once you get a message, which can take a lot of game time · Go on your own",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The marked spot in Ambrosia",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "A few game days after part 3 · Once you've replied to a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "Thrillbilly Mud Club, Kelly County",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "A few game days after part 4 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "area": "Vice-Dale County",
+    "parts": [
+      {
+        "place": "Behind the white and green house on Grisette Avenue, west Hamlet",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The street by Jason's, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "Across the water from part 1, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": true,
+        "who": "Jason",
+        "time": "A game day after part 1 · Once you get a message · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "The main road through Grayson, around the bait shop",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Any time to start, then after 9pm",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "Island Dreams Boat Charters, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Can be finished in a later chapter",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "Island Dreams Boat Charters, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "After the first three from part 1",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "Island Dreams Boat Charters, Key Lento",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Once all of part 1 is done · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The marked place in Salton",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 3,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "El Rincon Notorio, Little Cuba",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 3,
+        "urgent": true,
+        "who": "Jason",
+        "time": "A few game days after part 1 · Once you get a message · Afternoon or evening",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": false
+      },
+      {
+        "place": "The marked place in Salton",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 3,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Go as soon as the message comes",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The back door of El Rincon Notorio, Little Cuba",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 3,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Once part 3 is done · Once you get a message · Afternoon or evening · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "area": "Leonard County",
+    "parts": [
+      {
+        "place": "The walled property on the north side of Lake Leonida",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Go on your own",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The walled property on the north side of Lake Leonida",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "A few game days after part 1 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "Sunbelt Highway near Billie's gift shop, or Grouper Lane close by, in Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "Not there every time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The lobby of the Haymarket building, Portside Lane, western Ocean Beach",
+        "chapter": 3,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "10pm to 2am · Not there every time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The Marbelle Hotel, NW 8th Street, southern Crosstown",
+        "chapter": 3,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The beach at the Recreation Area, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Once you get a message · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The marked spot off the north coast of Key Lento, near Corsair Key",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Check Stuck? before you go",
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "Jacob's Tavern, in the centre of Millport",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": 4,
+        "urgent": true,
+        "who": "either",
+        "time": "Only if you get a message · Go as soon as it comes · Before the next story mission",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Later in the chapter, once part 1 is done · Finish within a game day of starting",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [
+          "$1,000"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "After one from part 3 · Before part 6",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "Before part 6",
+        "needs": [
+          "cash"
+        ],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": false
+      },
+      {
+        "place": "Café Orquídea, Ocean Beach",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Do parts 4 and 5 first",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once part 6 is done",
+        "needs": [
+          "$10,000"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "Behind the smoke shop between Spire Theatre and Backyard Barbers, Little Cuba",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Not there every time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The corner of US Route 9 and Cavalry Street, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "In stages",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "Beside part 1, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once all of part 1 is done · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The top deck of the car park beside the Aichi Condominiums, Northside Avenue, Washington Beach",
+        "chapter": 3,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "After 9pm",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The seafront at the north end of Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": 1,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Go as soon as the message comes · Before the next story mission · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The marked spot in Gambit Bay, west of Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Once you get a message",
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "area": "Leonard County",
+    "parts": [
+      {
+        "place": "Waning Sands",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "Jason",
+        "time": "Once you get a message · Best finished in Chapter 4 · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The next marker, Port Gellhorn, Kelly County",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "Jason",
+        "time": "9.30pm to midnight · Half a game day after part 1 · Best finished in Chapter 4",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The next marker, south of Hamlet, Vice-Dale County",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "Jason",
+        "time": "6pm to 8pm · A few game days after part 2 · Once you get a message · Best finished in Chapter 4 · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The next marker, Kelly County",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "Jason",
+        "time": "12.45pm to 2pm · Before or after part 3 · Best finished in Chapter 4",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The next marker, Waning Sands",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "Jason",
+        "time": "6.15am to 8am · A few game days after parts 3 and 4 · Once you get a message · Best finished in Chapter 4",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The small beach island off the south-eastern tip of the Shoeless Keys, west of Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "Not there every time · Check Stuck? before you go",
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The Badger R&D radio tower, Key Lento",
+        "chapter": 3,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "Any time to start, but 7pm to 6am to finish",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "area": "Vice-Dale County",
+    "parts": [
+      {
+        "place": "The roads around Hamlet",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": 4,
+        "urgent": true,
+        "who": "Lucia",
+        "time": "Drive around until you get a message, then go at once · Go on your own",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": false
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "The dig site on the south-east shore of Lake Tallaloko, just north of Millport",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The middle of Gambit Bay, west of Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Check Stuck? before you go",
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The corner house with the open garage, off Gellhorn Avenue by Draper Bay, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Midnight to 4am",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "Below the road just south of Lake Tallaloko, north of Millport",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "After 10pm",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The tent in the park at the south end of Ocean Beach",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Go on your own",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The marked building in La Perle",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "A few game days after part 1 · Once you get a message · With the same character as part 1",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The lobby of Peacock Bay Condominiums, Peacock Bay, southern Vice City",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "both",
+        "time": "Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "The marked spot in Ocean Beach",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": false
+      },
+      {
+        "place": "Waning Sands, Leonard County",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once all of part 4 is done · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "Neo Paloma Apartments, Tequesta, at the back by the lift",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "A game day after part 5 · Once you get a message · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The road south-west of Panos Plaza, Downtown, coming from the south",
+        "chapter": 3,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "Three marked places in Port Gellhorn: the Starlet Motel, Scattered Pines and Lost Vista",
+        "chapter": 3,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "area": "Mariana County",
+    "parts": [
+      {
+        "place": "The abandoned warehouse between Tortoise Lake and the railway, northern Capri",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "The ruined Lawton Co. paper mill, south-west of Moreau",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The seafront in Key Lento, near The Rusty Anchor",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "2am to 4am",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The northern tip of Corsair Key, north-east of Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Any time to start, then at night",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "area": "Leonida Keys",
+    "parts": [
+      {
+        "place": "The front of The Rusty Anchor, Key Lento",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "In stages",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The three markers in Mariana County",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once you get a message, which can take a while",
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The next marker, Mariana County",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "At night · A few game days after part 2 · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The front entrance of the Y Hotel, Ocean Beach",
+        "chapter": 4,
+        "mayOpenEarlier": false,
+        "until": 4,
+        "urgent": false,
+        "who": "either",
+        "time": "Not there every time · Check Stuck? before you go",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The trailer park north of Sarena's Bargain Store, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once you get a message, after a visit to the Thrillbilly Mud Club",
+        "needs": [],
+        "edition": "Ultimate Edition",
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "area": "Mariana County",
+    "parts": [
+      {
+        "place": "Longneck Trail, on the east side of Cottonmouth Lake, just south of Hamlet",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "After dark · In stages",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The roads around the Starlet Motel, just east of Port Gellhorn, often north-west of the motel",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "At night · Not there every time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "Check Stuck? for the place",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "A few game days after part 1",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The old building at Southpoint Airfield, south of Hamlet, Vice-Dale County",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once part 2 is done",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "Barentine Drive, north-east Catalan Key, across from Courtland Park",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "Any time to start, then at night",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "Cargo Road, south of the airport, then under the SW 3rd Avenue bridge, by the river, north-west Southside",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": "Any time to start, then at night",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      },
+      {
+        "place": "The Globe Oil petrol station, Watson Bay",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once parts 1 and 2 are done · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": false
+      },
+      {
+        "place": "The entrance to Emerald Springs, Kelly County",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Once part 3 is done · Once you get a message",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "NE 17th Street, Decor District, under the raised motorway near MVP Parking",
+        "chapter": 3,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "Jason",
+        "time": "After 10pm",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "Hyde Island, off the far north coast of Lummox County",
+        "chapter": 1,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Check Stuck? before you go",
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "area": "Lummox County",
+    "parts": [
+      {
+        "place": "Near Killtelligence Provisions, north-east of Grayson, or the road south of Grayson",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "1am to 4am · Not there every time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "area": "Leonard County",
+    "parts": [
+      {
+        "place": "The northern tip of Little Hardin Island, off the east coast of Leonard County",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "At night",
+        "needs": [
+          "a boat or a helicopter"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "Just offshore, east of part 1",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "At night · Once part 1 is done",
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "Reception at the Starlet Motel, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      },
+      {
+        "place": "The long building opposite the auto shop on US Route 9, Port Gellhorn",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": true,
+        "who": "either",
+        "time": "Once all of part 1 is done · Best finished in Chapter 2 · Don't start it in Chapter 3 without checking Stuck? · Make a manual save first",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "US Route 70 between Port Gellhorn and Frogswater, by the Ambrosia Livestock Farm sign",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Not there every time",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "area": "Kelly County",
+    "parts": [
+      {
+        "place": "The highway between the Starlet Motel in Port Gellhorn and Frogswater",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "Lucia",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "area": "Vice City",
+    "parts": [
+      {
+        "place": "The Sunlite Motel, southern end of Shore Drive, Ocean Beach",
+        "chapter": 3,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": "Noon to 1pm · Go on your own",
+        "needs": [],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "area": "Mariana County",
+    "parts": [
+      {
+        "place": "The walled island south-west of Gullet Marsh, Pelican Valley",
+        "chapter": 2,
+        "mayOpenEarlier": true,
+        "until": null,
+        "urgent": false,
+        "who": null,
+        "time": null,
+        "needs": [
+          "a boat"
+        ],
+        "edition": null,
+        "unconfirmed": false,
+        "stuck": true
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "area": "Mariana County",
+    "parts": [
+      {
+        "place": "Beacon Circle, the central plaza in Capri, near the Bean Machine",
+        "chapter": 2,
+        "mayOpenEarlier": false,
+        "until": null,
+        "urgent": false,
+        "who": "either",
+        "time": null,
+        "needs": [],
+        "edition": null,
+        "unconfirmed": true,
+        "stuck": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+# Decisions made while building
+
+Spoiler-free. Each line is a choice made without asking, and what it costs if it was wrong. Entries are given by number.
+
+## The page
+
+| Decision | If it's wrong |
+|---|---|
+| Pasting a progress link into an open tab works too | A few extra lines of code |
+| The chapter control stops at the last chapter that opens an entry | Nothing |
+| A failed save is kept and tried again, so two tabs can't wipe each other's ticks | Nothing |
+| The progress link leaves the address bar only once it is saved | With storage blocked, an untick can come back on reload |
+| "Opens by Chapter 3" marks a careful guess, because no guide states the chapter | A few entries may open earlier than you look |
+| "Unconfirmed" covers guides that disagree and facts that rest on one guide | Nothing |
+| A character shows only when it has to be Jason, Lucia or both | Someone may wonder whether either works |
+| "Check Stuck?" is said once at the top, and on parts where something can be lost for good (also 5, 37, 38 and 55) | Someone who skips the top line may turn up without an item |
+| One Stuck? or Spoiler button opens every part of that entry you have reached | Being stuck on part 1 also shows the steps for later parts |
+| Opening someone else's progress link adds their ticks, with no undo | You untick them by hand |
+
+## The list
+
+| Decision | If it's wrong |
+|---|---|
+| Five other things that can be lost for good were left out, because they are neither side missions nor encounters | They are easy to add |
+| Stuck? holds only a needed action, an item or an exact spot. That still covers 60 of 63 entries | The button stands out less |
+| Where a landmark gives the event away, the page shows the street or area and Stuck? has the landmark | Some spots take longer to find |
+| Time windows stay visible. 48.3, 52.1 and 57.2 say "At night", with the hours in Stuck? | Those entries are easier to guess |
+| Conditions use one set of neutral phrases | Lines get a little longer |
+| 29.1 has one condition in Stuck? only, because it gave too much away | You may have to come back |
+| Where guides give two places, both are shown | Nothing |
+| A spoiler says what the thing is, not how it ends | Less detail for anyone who wanted the ending |
+| 58.2 has a visible warning, because doing it early in Chapter 3 has blocked the story for some players | Nothing |
+| The page doesn't mention one site's claim that walking away can stop an encounter appearing | Someone might lose an encounter |
+| 28's parts run in the order they must be done | Nothing |
+| 39 is unconfirmed, because it rests on one guide | Nothing |
+| The second fact check covered the entries that can be lost for good and those with a disputed place, not the whole list. 34 was marked as one that can be lost later on, so it missed that check | A place or time may be off, most likely on an entry marked Unconfirmed |
+| Guessing tests stopped once no strong giveaway was left | A sharp reader may guess the kind of thing for about 15 entries |
+
+## The tools and the build
+
+| Decision | If it's wrong |
+|---|---|
+| The leak check ignores punctuation at the ends of a title, and apostrophe styles | A few false alarms |
+| The leak check runs even before there is a list | Nothing |
+| No separate worktree, because the repository was made for this | Nothing |
+| Commits credit the model that wrote them | Nothing |
+| Helpers read web pages in the background, never in a browser you can see | Nothing |
+| Plain copies of the list were deleted after the last fixes, not before | Nothing |
+
+## Small issues left alone
+
+- A damaged hidden file isn't named in the error. Git shows which file changed.
+- A hand-broken `entries.json` can be quoted in an error. It holds visible facts only.
+- An `entries.json` that is valid but not a list leaves the page on "Loading the list…". Packing can't write one.
+- The leak check can miss a title written with HTML entities or code escapes.
+- Packing refuses a new last part whose description matches an earlier part of the same entry. Reword it.
+- Packing can miss a swap of two reworded parts or two entry numbers. The README says never to do that.
+- `package.json` allows newer minor versions of the two development tools. The lockfile pins them.
+- Three-digit numbers may wrap in some fonts. The list stops at 63.
+- At 200% text on a small phone, the header word breaks and the text column is narrow.
+- "Try again" takes keyboard focus before Spoiler, although it is drawn below it.
+- The Stuck? text has no heading when both buttons are open.
+- A request that never answers stays on "Loading…". Closing and opening the button asks again.
+- Closed buttons don't change when pressed.
+- A screen reader stays silent when the same message comes twice.
+- A part with nothing but "Unconfirmed" would not say "Any time" first. There is none today.
+- Tidiness only: a repeated margin rule in `style.css`, a pattern rebuilt on each call in `progress.js`, and two awkward names in the tests.
+- No tests for a missing title, for a part marked stuck without steps, or for pasting a link while the list is loading. The test for ignored links could pass too early.

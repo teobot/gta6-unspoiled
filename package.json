@@ -1,0 +1,18 @@
+{
+  "name": "unspoiled",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:page": "playwright test",
+    "check:leaks": "node tools/leaks.mjs",
+    "start": "http-server site -p 4173 -c-1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "http-server": "^14.1.1"
+  }
+}

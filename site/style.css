@@ -1,0 +1,402 @@
+/* Road signs at night: green says where, yellow warns, and nothing says what. */
+
+:root {
+  color-scheme: dark;
+  --road: #101413;
+  --panel: #1c2321;
+  --line: #3b4542;
+  --paint: #f3f5ee;
+  --faded: #aab5af;
+  --green: #0a5c43;
+  --yellow: #ffcf33;
+  /* The road-sign faces that come with Windows, Apple devices and Android. */
+  --sign-face: Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+  --target: 44px;
+  --number: 2.75rem;
+  --gap: 0.5rem;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  background: var(--road);
+  /* Keeps a focused tick box clear of the bar. */
+  scroll-padding-block: 6rem 2rem;
+}
+
+body {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  color: var(--paint);
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, p, ul { margin: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* Signs */
+
+.sign {
+  border: 3px solid var(--paint);
+  border-radius: 0.6rem;
+  background: var(--green);
+  box-shadow: 0 0 0 5px var(--green);
+  font-family: var(--sign-face);
+}
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.5rem 1.25rem;
+  margin: 5px;
+  padding: 1.25rem 1.25rem 1.4rem;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(3.1rem, 16vw, 8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  max-width: 26ch;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  line-height: 1.3;
+}
+
+header svg {
+  height: clamp(3rem, 9vw, 5.5rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 8;
+}
+
+/* Buttons */
+
+button {
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0 1rem;
+  border: 2px solid var(--faded);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--paint);
+  font: 600 1.05rem/1 var(--sign-face);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active { background: var(--line); }
+
+button:disabled {
+  border-color: var(--line);
+  background: none;
+  color: var(--faded);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  button:enabled:hover { border-color: var(--paint); }
+}
+
+/* Loading and progress */
+
+noscript p { margin-top: 2rem; }
+
+#loading {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 2rem 0;
+  font-size: 1.15rem;
+}
+
+.bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 1.25rem;
+  padding: 0.6rem 0;
+  border-bottom: 3px solid var(--line);
+  background: var(--road);
+  font: 600 1.05rem/1.15 var(--sign-face);
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chapter button {
+  padding: 0;
+  font-size: 1.75rem;
+}
+
+#chapter-label { width: min-content; }
+
+#chapter {
+  min-width: 2.25rem;
+  border-radius: 0.25rem;
+  font-size: 2rem;
+  line-height: var(--target);
+  text-align: center;
+}
+
+#hint {
+  padding-top: 0.75rem;
+  color: var(--faded);
+}
+
+#message { font: 600 1.15rem/1.3 var(--sign-face); }
+#message:not(:empty) { padding-top: 0.75rem; }
+
+#saving { color: var(--yellow); }
+
+/* The list */
+
+.area { margin-top: 2.25rem; }
+
+h2 {
+  width: fit-content;
+  margin: 5px;
+  padding: 0.4rem 0.9rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+ul {
+  padding: 0.5rem 0 0;
+  list-style: none;
+}
+
+li { padding: 1rem 0; }
+li + li { border-top: 1px solid var(--line); }
+
+.part {
+  display: grid;
+  grid-template-columns: var(--target) var(--number) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+
+.part + .part { margin-top: 0.75rem; }
+
+.number, .place {
+  font: 600 1.25rem/1.3 var(--sign-face);
+  /* Lines the first row of text up with the middle of the tick box. */
+  padding-top: calc((var(--target) - 1.3em) / 2);
+}
+
+.number { color: var(--faded); }
+
+.place {
+  display: block;
+  cursor: pointer;
+}
+
+.when, .later { color: var(--faded); }
+.can-be-lost { color: var(--yellow); }
+
+.later, .tags { margin-left: calc(var(--target) + var(--number) + 2 * var(--gap)); }
+.later { margin-top: 0.75rem; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Large text needs the width more than the indent. */
+.tags { margin-left: clamp(0px, 100% - 14rem, var(--target) + var(--number) + 2 * var(--gap)); }
+
+/* Lets the buttons share one row, with whatever they open underneath. */
+.tag { display: contents; }
+
+/* Outlined when closed and filled when open. Neither may look like a disabled button. */
+.tags .tag > button {
+  background: none;
+  font-size: 0.95rem;
+}
+
+.tags .tag > button[aria-expanded="true"] {
+  background: var(--faded);
+  color: var(--road);
+}
+
+@media (hover: hover) {
+  .tags .tag > button:hover { border-color: var(--paint); }
+}
+
+.tag-text {
+  order: 1;
+  flex-basis: 100%;
+  max-width: 34rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--panel);
+}
+
+/* Takes no room while closed, but stays where screen readers are watching. */
+.tag-text:empty {
+  position: absolute;
+  padding: 0;
+}
+
+.tag-text .title { font: 600 1.2rem/1.3 var(--sign-face); }
+.tag-text p + p { margin-top: 0.35rem; }
+.tag-text .later-parts { color: var(--faded); }
+
+.tag-text button {
+  margin-top: 0.75rem;
+  background: var(--road);
+}
+
+/* The whole square takes the tap; the drawn box sits inside it. */
+input[type="checkbox"] {
+  display: grid;
+  place-content: center;
+  width: var(--target);
+  height: var(--target);
+  margin: 0;
+  border-radius: 0.5rem;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--faded);
+  border-radius: 0.35rem;
+  background: var(--panel) center / 100% no-repeat;
+}
+
+input[type="checkbox"]:checked::before {
+  border-color: var(--paint);
+  background-color: var(--paint);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m4 13 5.5 5.5L20 6' fill='none' stroke='%23101413' stroke-width='4'/%3E%3C/svg%3E");
+}
+
+/* Done, so neither the place nor a warning needs attention. */
+input:checked ~ .text > * { color: var(--faded); }
+
+@media (hover: hover) {
+  input[type="checkbox"]:hover::before { border-color: var(--paint); }
+}
+
+/* High-contrast modes replace the colours, so use the browser's own box there. */
+@media (forced-colors: active) {
+  input[type="checkbox"] { appearance: auto; }
+  input[type="checkbox"]::before { content: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type="checkbox"]:checked::before { animation: tick 140ms ease-out; }
+  @keyframes tick { from { transform: scale(0.7); } }
+}
+
+/* Backing up */
+
+#backup {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  color: var(--faded);
+}
+
+/* Wide enough for either label, so that it does not jump. */
+#copy {
+  min-width: min(13rem, 100%);
+  line-height: 1.2;
+}
+
+#link-box {
+  width: 100%;
+  max-width: 34rem;
+}
+
+#link-box label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--paint);
+}
+
+#link {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--faded);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--paint);
+  font: 1rem/1.4 ui-monospace, Consolas, monospace;
+  word-break: break-all;
+  resize: vertical;
+}
+
+/* Read out, but not shown: the button already shows it. */
+.heard-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--line);
+  color: var(--faded);
+  font-size: 0.9rem;
+}
+
+/* On a wide screen each area's sign stands beside its entries, with the road between them. */
+@media (min-width: 48rem) {
+  body { padding-inline: 2rem; }
+  header { padding: 2rem 2.25rem; }
+  :root { --gap: 0.75rem; }
+  #chapter-label { width: auto; }
+
+  .area {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 2rem;
+    margin-top: 0;
+    padding-top: 2.5rem;
+  }
+
+  h2 {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+
+  ul {
+    padding: 0 0 0 2rem;
+    background: repeating-linear-gradient(var(--line) 0 1.5rem, transparent 1.5rem 2.75rem) left / 5px 100% no-repeat;
+  }
+
+  li:first-child { padding-top: 0; }
+}
